@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Meowmeow — Black Ragdoll Cat Cursor</title>
+<meta name="description" content="Meowmeow is a black ragdoll cat cursor. He follows you, walks, runs, sits, sleeps, purrs, stretches and meows. 16 animations, sprite-sheet included." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='58' r='34' fill='%2318181e'/%3E%3Cpath d='M22 38 L18 12 L42 26 Z M78 38 L82 12 L58 26 Z' fill='%2318181e'/%3E%3Ccircle cx='38' cy='56' r='6' fill='%237ec8f7'/%3E%3Ccircle cx='62' cy='56' r='6' fill='%237ec8f7'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- shared SVG defs -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="furGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#34343f"/><stop offset="55%" stop-color="#1e1e26"/><stop offset="100%" stop-color="#121218"/>
+    </linearGradient>
+    <linearGradient id="furFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#23232c"/><stop offset="100%" stop-color="#0e0e13"/>
+    </linearGradient>
+    <radialGradient id="eyeGrad" cx="0.5" cy="0.4" r="0.7">
+      <stop offset="0%" stop-color="#d6f2ff"/><stop offset="45%" stop-color="#7ec8f7"/><stop offset="100%" stop-color="#2a7ab8"/>
+    </radialGradient>
+    <linearGradient id="chestGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f2f2f7"/><stop offset="100%" stop-color="#c9c9d6"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <a class="brand" href="#top">
+    <span class="brand-paw" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><circle cx="50" cy="60" r="32" fill="#18181e"/><path d="M24 40 L19 14 L42 28 Z M76 40 L81 14 L58 28 Z" fill="#18181e"/><circle cx="39" cy="58" r="5.5" fill="#7ec8f7"/><circle cx="61" cy="58" r="5.5" fill="#7ec8f7"/><ellipse cx="50" cy="70" rx="4" ry="3" fill="#e88aa0"/></svg>
+    </span>
+    <span>Meowmeow</span>
+    <em>black ragdoll · cat cursor</em>
+  </a>
+  <nav>
+    <a href="#playground">Playground</a>
+    <a href="#sheet">Sprite sheet</a>
+    <a href="#controls">Controls</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">🐾 &nbsp;16 animations &nbsp;·&nbsp; follows your cursor</p>
+      <h1>Meowmeow<br/><span>a black ragdoll</span><br/>cat cursor.</h1>
+      <p class="lede">A fluffy black ragdoll with ice-blue eyes who pads after your pointer — walking, running, sitting, sleeping, purring, stretching, rolling over and meowing. Replicated from the cat-cursor sheet, rebuilt as Meowmeow.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#playground">Play with him ↓</a>
+        <a class="btn ghost" href="#sheet">See the sheet</a>
+        <button class="btn ghost" id="heroMeow" type="button">Make him meow</button>
+      </div>
+      <ul class="hero-facts">
+        <li><strong>16</strong> animations</li>
+        <li><strong>252</strong> frames total</li>
+        <li><strong>0</strong> images — pure SVG</li>
+      </ul>
+    </div>
+    <div class="hero-card" aria-hidden="true">
+      <div class="hero-card-head"><span></span><span></span><span></span><em>meowmeow — sheet</em></div>
+      <div class="hero-strip" id="heroStrip"></div>
+      <p>Live previews of every animation. Full sheet below ↓</p>
+    </div>
+  </section>
+
+  <section class="playground-wrap" id="playground">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Playground</p>
+        <h2>He follows your cursor.</h2>
+        <p>Move fast and he runs. Go slow and he walks. Stop and he sits, then lies down and sleeps. Click for a paw, click <em>him</em> for a meow, double-click to spin &amp; fall.</p>
+      </div>
+      <div class="hud">
+        <div><label>State</label><strong id="hudState">loading</strong></div>
+        <div><label>Speed</label><strong id="hudSpeed">0 px/s</strong></div>
+        <div><label>Pos</label><strong id="hudPos">—</strong></div>
+      </div>
+    </div>
+
+    <div class="room" id="room" tabindex="0" aria-label="Cat playground. Move your pointer and Meowmeow will follow.">
+      <div class="room-window"><span class="moon"></span><span class="star s1"></span><span class="star s2"></span><span class="star s3"></span></div>
+      <div class="room-plant" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+      <div class="room-shelf" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="room-rug"></div>
+      <div class="room-floor"></div>
+      <div class="room-hint" id="roomHint">move your cursor — he’ll come to you</div>
+      <div id="trail"></div>
+      <div id="mainCatSlot"></div>
+    </div>
+
+    <div class="controls" id="controls">
+      <div class="controls-row">
+        <label class="toggle"><input type="checkbox" id="optFollow" checked /> <span>Follow cursor</span></label>
+        <label class="toggle"><input type="checkbox" id="optSound" /> <span>Sound</span></label>
+        <label class="toggle"><input type="checkbox" id="optTrail" checked /> <span>Paw trail</span></label>
+        <label class="slider">Speed <input type="range" id="optSpeed" min="40" max="220" value="100" /> <strong id="speedVal">100%</strong></label>
+        <button class="btn small" id="btnWake" type="button">Wake him up</button>
+        <button class="btn small ghost" id="btnReset" type="button">Reset position</button>
+      </div>
+      <p class="controls-label">Trigger an animation</p>
+      <div class="anim-buttons" id="animButtons"></div>
+      <p class="controls-note">Keyboard: <kbd>Space</kbd> meow · <kbd>P</kbd> purr &amp; turn · <kbd>R</kbd> roll · <kbd>S</kbd> stretch · <kbd>Esc</kbd> wake</p>
+    </div>
+  </section>
+
+  <section class="sheet" id="sheet">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Sprite sheet</p>
+        <h2>16 animations, one black ragdoll.</h2>
+        <p>Every animation from the original sheet, re-drawn as Meowmeow — a long-haired black ragdoll with a white chest ruff, plume tail and blue eyes. Each card below is live: he loops the animation in place.</p>
+      </div>
+      <div class="sheet-summary">
+        <strong id="sheetCount">16</strong><span>animations</span>
+        <strong id="sheetFrames">—</strong><span>frames</span>
+      </div>
+    </div>
+    <div class="sheet-grid" id="sheetGrid"></div>
+    <p class="sheet-note">Frame counts &amp; durations match the reference sheet. “16 of 32” means 16 drawn frames in a 32-frame loop (the rest are holds / easing).</p>
+  </section>
+
+  <footer>
+    <p><strong>Meowmeow</strong> — a black ragdoll cat cursor. Built as a single static site: SVG cat, canvas-free, no images. Move your cursor and he’s yours.</p>
+    <p class="foot-small">Idle · Walk · Run · Sit · Loading · Lie down · Sleep · Wake up · Left paw · Right paw · Both paws · Spin &amp; fall · Purr &amp; turn · Stretch · Meow · Roll</p>
+  </footer>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
