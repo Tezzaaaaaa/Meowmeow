@@ -1,6 +1,3 @@
-/* Meowmeow — Kefe black ragdoll cat cursor
-   Re-drawn as an American Dad style shaggy black ragdoll (no white chest, huge white eyes). */
-
 const ANIMATIONS = [
   { id:'idle',      label:'Idle',         frames:16, total:32, duration:4,    loop:true,  desc:'Sits quietly, breathing and blinking.' },
   { id:'walk',      label:'Walk',         frames:16, total:16, duration:0.72, loop:true,  desc:'Walking smoothly.' },
@@ -28,103 +25,56 @@ const BUBBLES = {
 
 const clamp = (v,a,b)=>Math.max(a,Math.min(b,v));
 const lerp = (a,b,t)=>a+(b-a)*t;
-const TAU = Math.PI*2;
 
-function catSVG(){
-  return `
-  <svg class="cat-svg" viewBox="0 0 240 180" aria-hidden="true">
-    <g class="c-body">
-      <!-- Tail -->
-      <g class="c-tail">
-        <path class="tail-shape" d="M80 85 C60 115 15 120 5 80 C-5 40 20 5 60 15 C85 20 95 60 80 85 Z" fill="#151515"/>
-        <path class="tail-fluff" d="M75 80 L65 100 L70 85 L50 115 L55 95 L25 105 L35 85 L5 80 L20 70 L0 50 L25 45 L15 25 L40 30 L45 5 L60 25 L75 10 L75 30 L95 35 L80 50 L95 70 Z" fill="#151515" stroke="#151515" stroke-width="4" stroke-linejoin="round"/>
-      </g>
-      
-      <!-- Back legs -->
-      <g class="c-leg leg-bf"><rect x="-8" y="0" width="18" height="35" rx="9" fill="#0d0d0d"/><ellipse cx="1" cy="35" rx="14" ry="7" fill="#0d0d0d"/></g>
-      <g class="c-leg leg-bn"><rect x="-8" y="0" width="18" height="35" rx="9" fill="#151515"/><ellipse cx="1" cy="35" rx="14" ry="7" fill="#151515"/></g>
+// Map animations to the extracted sprite images from the sheet.
+// We have assets/cat_0.png through assets/cat_26.png, plus cat1.gif (animated)
+const STATE_IMGS = {
+  idle: ['cat1.gif'], // use the animated gif for idle!
+  sit: ['assets/cat_0.png', 'assets/cat_1.png'],
+  look: ['assets/cat_2.png', 'assets/cat_3.png', 'assets/cat_4.png'],
+  walk: ['assets/cat_8.png', 'assets/cat_9.png', 'assets/cat_10.png', 'assets/cat_11.png'],
+  run: ['assets/cat_12.png', 'assets/cat_13.png'],
+  jump: ['assets/cat_14.png'],
+  land: ['assets/cat_15.png'],
+  lie: ['assets/cat_16.png'],
+  sleep: ['assets/cat_17.png'],
+  stretch: ['assets/cat_18.png'],
+  groom: ['assets/cat_19.png'],
+  play: ['assets/cat_20.png', 'assets/cat_21.png'],
+  roll: ['assets/cat_23.png', 'assets/cat_24.png'],
+  scratch: ['assets/cat_25.png'],
+  yawn: ['assets/cat_26.png'],
+  meow: ['assets/cat_5.png', 'assets/cat_6.png']
+};
 
-      <!-- Front legs -->
-      <g class="c-leg leg-ff"><rect x="-7" y="0" width="16" height="30" rx="8" fill="#0d0d0d"/><ellipse cx="1" cy="30" rx="12" ry="6" fill="#0d0d0d"/></g>
-      <g class="c-leg leg-fn"><rect x="-7" y="0" width="16" height="30" rx="8" fill="#151515"/><ellipse cx="1" cy="30" rx="12" ry="6" fill="#151515"/></g>
-
-      <!-- Main body shaggy -->
-      <path class="body-shape" d="M60 125 C45 80 80 55 120 55 C160 55 180 80 185 120 C190 145 150 155 120 150 C80 145 65 140 60 125 Z" fill="#151515"/>
-      <path class="body-fluff" d="M60 125 L45 135 L55 115 L40 100 L65 90 L60 70 L80 65 L80 45 L105 55 L125 45 L145 55 L165 45 L170 65 L190 70 L180 90 L200 110 L185 125 L195 145 L175 140 L160 155 L140 145 Z" fill="#151515" stroke="#151515" stroke-width="6" stroke-linejoin="round"/>
-      
-      <!-- Head -->
-      <g class="c-head">
-        <!-- Ears -->
-        <g class="c-ear ear-l"><path d="M135 45 L120 10 L155 20 Z" fill="#151515"/><path d="M137 38 L126 18 L150 26 Z" fill="#e69eb2"/></g>
-        <g class="c-ear ear-r"><path d="M175 30 L195 5 L210 35 Z" fill="#151515"/><path d="M178 28 L191 14 L203 30 Z" fill="#e69eb2"/></g>
-        
-        <!-- Head base shaggy -->
-        <circle cx="165" cy="65" r="42" fill="#151515"/>
-        <path class="head-fluff" d="M125 65 L105 55 L128 75 L110 85 L135 95 L125 115 L155 105 L175 120 L190 100 L215 110 L200 85 L225 75 L195 60 Z" fill="#151515" stroke="#151515" stroke-width="4" stroke-linejoin="round"/>
-
-        <!-- Eyes -->
-        <g class="c-eye2"><circle cx="145" cy="55" r="16" fill="#fff" stroke="#111" stroke-width="1.5"/><circle class="pupil" cx="150" cy="55" r="3.5" fill="#111"/></g>
-        <g class="c-eye"><circle cx="180" cy="55" r="18" fill="#fff" stroke="#111" stroke-width="1.5"/><circle class="pupil" cx="175" cy="55" r="4" fill="#111"/></g>
-        
-        <g class="c-eyelids" style="display:none;">
-          <path d="M125 50 Q145 35 165 50 Q145 55 125 50 Z" fill="#151515"/>
-          <path d="M160 50 Q180 35 200 50 Q180 55 160 50 Z" fill="#151515"/>
-        </g>
-
-        <!-- Nose & Mouth -->
-        <path d="M160 70 L166 70 L163 74 Z" fill="#222"/>
-        <g class="c-mouth-group">
-          <!-- closed mouth -->
-          <path class="c-mouth-closed" d="M163 74 Q157 80 151 78 M163 74 Q169 80 175 78" stroke="#222" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-          <!-- open mouth (for yawn/meow) -->
-          <g class="c-mouth-open" opacity="0">
-             <ellipse cx="163" cy="82" rx="7" ry="9" fill="#30151c"/>
-             <path d="M157 86 Q163 80 169 86 Q163 92 157 86 Z" fill="#e69eb2"/>
-          </g>
-        </g>
-
-        <!-- Whiskers -->
-        <g class="c-whiskers" stroke="#333" stroke-width="1.5" fill="none" stroke-linecap="round">
-          <path d="M132 70 L102 65 M132 75 L97 75 M135 80 L102 85"/>
-          <path d="M193 70 L223 65 M193 75 L228 75 M190 80 L223 85"/>
-        </g>
-      </g>
-    </g>
-  </svg>`;
-}
-
-const HIPS = { 'leg-bf':[80,128], 'leg-bn':[100,132], 'leg-ff':[146,128], 'leg-fn':[162,132] };
-const LEG_ORDER = ['leg-bf','leg-bn','leg-ff','leg-fn'];
+// Preload all images to prevent flickering
+const PRELOADED = {};
+Object.values(STATE_IMGS).flat().forEach(src => {
+  if(!PRELOADED[src]){
+    const img = new Image();
+    img.src = src;
+    PRELOADED[src] = img;
+  }
+});
 
 class Cat {
   constructor(slot, { mini=false, loopId=null, onDone=null } = {}){
     this.mini = mini; this.loopId = loopId; this.onDone = onDone;
     this.el = document.createElement('div');
     this.el.className = 'cat' + (mini ? ' mini' : '');
-    this.el.innerHTML = `<div class="cat-bubble"></div><div class="cat-spin"><div class="cat-flip">${catSVG()}</div></div><div class="cat-shadow"></div>`;
+    
+    // Instead of SVG, we use an img tag pointing to the extracted sprites
+    this.el.innerHTML = `<div class="cat-bubble"></div><div class="cat-spin"><div class="cat-flip"><img class="cat-img" src="cat1.gif" alt="cat" /></div></div><div class="cat-shadow"></div>`;
     slot.appendChild(this.el);
     this.spinEl = this.el.querySelector('.cat-spin');
     this.flipEl = this.el.querySelector('.cat-flip');
     this.bubbleEl = this.el.querySelector('.cat-bubble');
-    this.bodyEl = this.el.querySelector('.c-body');
-    this.tailEl = this.el.querySelector('.c-tail');
-    this.headEl = this.el.querySelector('.c-head');
-    this.earL = this.el.querySelector('.ear-l');
-    this.earR = this.el.querySelector('.ear-r');
-    this.eyeEl = this.el.querySelector('.c-eye');
-    this.eye2El = this.el.querySelector('.c-eye2');
-    this.eyelidsEl = this.el.querySelector('.c-eyelids');
-    this.mouthClosed = this.el.querySelector('.c-mouth-closed');
-    this.mouthOpen = this.el.querySelector('.c-mouth-open');
-    this.legs = {};
-    LEG_ORDER.forEach(k => this.legs[k] = this.el.querySelector('.'+k));
+    this.imgEl = this.el.querySelector('.cat-img');
 
     this.state = loopId || 'idle';
     this.stateTime = 0;
-    this.locked = false;       // one-shot animation in progress
+    this.locked = false;
     this.facing = 1;
-    this.sitAmt = 0; this.lieAmt = 0;
-    this.blinkT = 1 + Math.random()*2; this.blink = 0;
     this.particleT = 0.5;
     this.bubbleText = '';
     this.progressEl = null;
@@ -135,6 +85,7 @@ class Cat {
     if(!ANIM[id]) return;
     this.state = id; this.stateTime = 0; this.particleT = 0.4;
     this.locked = !ANIM[id].loop;
+    
     if(id === 'meow' && !silent) playMeow();
     if(id === 'roll' && !silent) playRoll();
     this.updateBubble();
@@ -174,164 +125,33 @@ class Cat {
       }
     }
 
-    const t = this.stateTime;
-    let bobY=0, bodyRot=0, bodySX=1, bodySY=1, headRot=0, headX=0, headY=0;
-    let tailRot=0, earL=0, earR=0, mouthO=0, eyeSY=1, eyeSX=1, spin=0, vibrate=0;
-    let legRot=[0,0,0,0], legSY=[1,1,1,1], legLift=[0,0,0,0], legX=[0,0,0,0];
-    let targetSit=0, targetLie=0;
-
-    switch(this.state){
-      case 'idle': {
-        bobY = Math.sin(t*2.2)*2; bodySY = 1 + Math.sin(t*2.2)*0.015;
-        tailRot = Math.sin(t*1.4)*10; headRot = Math.sin(t*0.9)*4;
-        if(Math.sin(t*0.53) > 0.985) earL = -14;
-        break;
-      }
-      case 'walk': {
-        const ph = (t/0.72)*TAU;
-        legRot = [Math.sin(ph)*28, Math.sin(ph+Math.PI)*28, Math.sin(ph+Math.PI)*28, Math.sin(ph)*28];
-        bobY = -Math.abs(Math.sin(ph))*3; bodyRot = Math.sin(ph)*3;
-        tailRot = -8 + Math.sin(ph)*8; headRot = Math.sin(ph)*3; headY = Math.abs(Math.sin(ph))*2;
-        break;
-      }
-      case 'run': {
-        const ph = (t/0.44)*TAU;
-        legRot = [Math.sin(ph+0.7)*42, Math.sin(ph)*42, Math.sin(ph)*42, Math.sin(ph+0.7)*42];
-        bobY = -Math.abs(Math.sin(ph*2))*5; bodyRot = Math.sin(ph)*6;
-        bodySX = 1 + Math.sin(ph*2)*0.06; earL = earR = -18;
-        tailRot = -24 + Math.sin(ph)*6; headRot = -6 + Math.sin(ph)*4;
-        break;
-      }
-      case 'sit': {
-        targetSit = 1; bobY = Math.sin(t*2)*1.5; bodySY = 1 + Math.sin(t*2)*0.012;
-        tailRot = 16 + Math.sin(t*1.2)*6; headRot = Math.sin(t*0.8)*3;
-        break;
-      }
-      case 'look': {
-        targetSit = 1; tailRot = 16;
-        headRot = Math.sin(t*1.5)*15; headY = Math.sin(t*3)*5 - 5;
-        break;
-      }
-      case 'lie': {
-        targetLie = 1; bodySY = 1 + Math.sin(t*1.6)*0.02;
-        tailRot = 12; headY = 6; headRot = 4;
-        break;
-      }
-      case 'sleep': {
-        targetLie = 1; bodySY = 1 + Math.sin(t*1.1)*0.03;
-        eyeSY = 0.08; headY = 8; headRot = 6; earL = earR = -10; tailRot = 4;
-        this.particleT -= dt;
-        if(this.particleT <= 0){ this.particleT = 1.3; this.spawnParticle('Z', '#2a7ab8', 18, -14); }
-        break;
-      }
-      case 'stretch': {
-        const s = Math.sin(p*Math.PI);
-        bodySX = 1 + s*0.22; bodyRot = s*8; bobY = s*4;
-        legRot[2] = legRot[3] = -38*s; headY = s*10; headRot = s*14; tailRot = -20*s;
-        break;
-      }
-      case 'groom': {
-        targetSit = 1;
-        const lick = Math.abs(Math.sin(t*6));
-        legRot[3] = -50 - lick*15; legLift[3] = -20;
-        headRot = -10 - lick*8; headY = lick*5; headX = -10; mouthO = lick;
-        break;
-      }
-      case 'play': {
-        targetSit = 0.4;
-        const swipe = Math.sin(p*Math.PI);
-        legRot[3] = -70*swipe; legLift[3] = -25*swipe;
-        headRot = -10*swipe; headY = -5*swipe; tailRot = swipe*20;
-        break;
-      }
-      case 'jump': {
-        const up = Math.sin(p*Math.PI);
-        bobY = -up*40; bodyRot = -up*15; legRot = [30*up, 30*up, -20*up, -20*up];
-        tailRot = -30*up; headRot = -up*10; headY = -up*10;
-        break;
-      }
-      case 'land': {
-        const down = Math.sin(p*Math.PI);
-        bobY = down*10; legSY = [1-down*0.3, 1-down*0.3, 1-down*0.3, 1-down*0.3];
-        headY = down*5; tailRot = down*15;
-        break;
-      }
-      case 'roll': {
-        spin = p*360; bobY = -Math.sin(p*Math.PI)*8;
-        legRot = [40,40,40,40]; legSY = [0.6,0.6,0.6,0.6]; bodySY = 0.92;
-        break;
-      }
-      case 'scratch': {
-        targetSit = 0.8;
-        const s = Math.abs(Math.sin(t*15));
-        legRot[0] = -50 - s*20; legLift[0] = -15; legX[0] = 20;
-        headRot = 15; headY = 10; earL = -20*s;
-        break;
-      }
-      case 'yawn': {
-        targetLie = 1; 
-        const s = Math.sin(p*Math.PI);
-        headRot = -15*s; headY = -8*s; mouthO = s; eyeSY = 1 - 0.9*s;
-        earL = earR = -10*s;
-        break;
-      }
-      case 'meow': {
-        const s = Math.sin(p*Math.PI);
-        headRot = -18*s; headY = -6*s; mouthO = s; tailRot = -16*s; earL = earR = -6*s;
-        break;
-      }
-    }
-
-    // blink
-    this.blinkT -= dt;
-    if(this.blinkT <= 0){ this.blinkT = 1.4 + Math.random()*2.6; this.blink = 0.13; }
-    if(this.blink > 0){ this.blink -= dt; eyeSY *= 0.12; }
-
-    // smooth sit / lie morphs
-    const k = Math.min(1, dt*4.5);
-    this.sitAmt += (targetSit - this.sitAmt)*k;
-    this.lieAmt += (targetLie - this.lieAmt)*k;
-    const sit = this.sitAmt, lie = this.lieAmt;
-
-    bodyRot += sit*-18 + lie*4;
-    bobY += sit*2 + lie*12;
-    bodySX *= (1 - sit*0.08 + lie*0.08);
-    bodySY *= (1 + sit*0.08 - lie*0.35);
-    headY += -sit*10 + lie*8; headX += -sit*6;
-    tailRot += sit*28 + lie*10;
-    legRot[0] += sit*65 + lie*70; legRot[1] += sit*65 + lie*70;
-    legRot[2] += lie*70; legRot[3] += lie*70;
-    legSY[0] *= (1 - sit*0.4 - lie*0.5); legSY[1] *= (1 - sit*0.4 - lie*0.5);
-    legSY[2] *= (1 - lie*0.5); legSY[3] *= (1 - lie*0.5);
-    if(sit > 0.5){ legRot[2] = legRot[3] = 0; }
-
-    // apply transforms
-    this.spinEl.style.transform = `rotate(${spin}deg)`;
-    this.flipEl.style.transform = `scaleX(${this.facing})`;
-    this.bodyEl.setAttribute('transform',
-      `translate(${112+vibrate} ${102+bobY}) rotate(${bodyRot}) scale(${bodySX} ${bodySY}) translate(-112 -102)`);
-    this.tailEl.setAttribute('transform', `translate(58 98) rotate(${tailRot}) translate(-58 -98)`);
-    this.headEl.setAttribute('transform', `translate(${165+headX} ${65+headY}) rotate(${headRot}) translate(-165 -65)`);
-    this.earL.setAttribute('transform', `translate(135 45) rotate(${earL}) translate(-135 -45)`);
-    this.earR.setAttribute('transform', `translate(175 30) rotate(${earR}) translate(-175 -30)`);
-    this.eyeEl.setAttribute('transform', `translate(180 55) scale(${eyeSX} ${eyeSY}) translate(-180 -55)`);
-    this.eye2El.setAttribute('transform', `translate(145 55) scale(${eyeSX} ${eyeSY}) translate(-145 -55)`);
+    // Select the correct image frame for the current state
+    const imgs = STATE_IMGS[this.state] || STATE_IMGS['idle'];
+    // Cycle through images based on progress p
+    const frameIdx = Math.floor(p * imgs.length * (anim.loop ? 2 : 1)) % imgs.length;
+    const currentSrc = imgs[frameIdx];
     
-    if(mouthO > 0.1){
-      this.mouthClosed.style.display = 'none';
-      this.mouthOpen.setAttribute('opacity', mouthO);
-      this.mouthOpen.setAttribute('transform', `translate(163 82) scale(1 ${mouthO}) translate(-163 -82)`);
-    } else {
-      this.mouthClosed.style.display = 'block';
-      this.mouthOpen.setAttribute('opacity', 0);
+    if(this.imgEl.getAttribute('src') !== currentSrc) {
+      this.imgEl.setAttribute('src', currentSrc);
     }
 
-    LEG_ORDER.forEach((key, i)=>{
-      const [hx, hy] = HIPS[key];
-      this.legs[key].setAttribute('transform',
-        `translate(${hx+legX[i]} ${hy+legLift[i]}) rotate(${legRot[i]}) scale(1 ${legSY[i]})`);
-    });
+    let spin = 0, bobY = 0;
+    
+    if(this.state === 'sleep'){
+      this.particleT -= dt;
+      if(this.particleT <= 0){ this.particleT = 1.3; this.spawnParticle('Z', '#2a7ab8', 18, -14); }
+    } else if (this.state === 'roll'){
+      spin = p * 360;
+      bobY = -Math.sin(p*Math.PI)*10;
+    } else if (this.state === 'walk' || this.state === 'run'){
+      bobY = -Math.abs(Math.sin(p*Math.PI*4))*6;
+    } else if (this.state === 'jump'){
+      bobY = -Math.sin(p*Math.PI)*40;
+    }
 
+    this.spinEl.style.transform = `translateY(${bobY}px) rotate(${spin}deg)`;
+    this.flipEl.style.transform = `scaleX(${this.facing})`;
+    
     if(this.progressEl) this.progressEl.style.width = (p*100) + '%';
     return p;
   }
