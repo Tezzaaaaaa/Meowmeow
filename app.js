@@ -26,37 +26,6 @@ const BUBBLES = {
 const clamp = (v,a,b)=>Math.max(a,Math.min(b,v));
 const lerp = (a,b,t)=>a+(b-a)*t;
 
-// Map animations to the extracted sprite images from the sheet.
-// We have assets/cat_0.png through assets/cat_26.png, plus cat1.gif (animated)
-const STATE_IMGS = {
-  idle: ['cat1.gif'], // use the animated gif for idle!
-  sit: ['assets/cat_0.png', 'assets/cat_1.png'],
-  look: ['assets/cat_2.png', 'assets/cat_3.png', 'assets/cat_4.png'],
-  walk: ['assets/cat_8.png', 'assets/cat_9.png', 'assets/cat_10.png', 'assets/cat_11.png'],
-  run: ['assets/cat_12.png', 'assets/cat_13.png'],
-  jump: ['assets/cat_14.png'],
-  land: ['assets/cat_15.png'],
-  lie: ['assets/cat_16.png'],
-  sleep: ['assets/cat_17.png'],
-  stretch: ['assets/cat_18.png'],
-  groom: ['assets/cat_19.png'],
-  play: ['assets/cat_20.png', 'assets/cat_21.png'],
-  roll: ['assets/cat_23.png', 'assets/cat_24.png'],
-  scratch: ['assets/cat_25.png'],
-  yawn: ['assets/cat_26.png'],
-  meow: ['assets/cat_5.png', 'assets/cat_6.png']
-};
-
-// Preload all images to prevent flickering
-const PRELOADED = {};
-Object.values(STATE_IMGS).flat().forEach(src => {
-  if(!PRELOADED[src]){
-    const img = new Image();
-    img.src = src;
-    PRELOADED[src] = img;
-  }
-});
-
 class Cat {
   constructor(slot, { mini=false, loopId=null, onDone=null } = {}){
     this.mini = mini; this.loopId = loopId; this.onDone = onDone;
