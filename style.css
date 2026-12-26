@@ -146,3 +146,36 @@ footer strong{color:var(--ink)}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
 }
+
+
+/* Consistent black ragdoll artwork: one character across every state. */
+.cat-art{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 2px rgba(0,0,0,.18));}
+.cat-tail{transform-box:fill-box;transform-origin:85% 80%;animation:tail-sway 2.8s ease-in-out infinite;}
+.state-idle .cat-art{animation:cat-breathe 2.8s ease-in-out infinite;}
+.state-sit .cat-art{animation:cat-breathe 2.2s ease-in-out infinite;}
+.state-walk .cat-art{animation:cat-walk .34s ease-in-out infinite alternate;}
+.state-run .cat-art{animation:cat-run .2s ease-in-out infinite alternate;}
+.state-jump .cat-art{animation:cat-jump .6s ease-in-out;}
+.state-land .cat-art{animation:cat-land .5s ease-out;}
+.state-sleep .cat-art{animation:cat-sleep 3s ease-in-out infinite;}
+.state-lie .cat-art{transform:scaleY(.82) translateY(12px);}
+.state-stretch .cat-art{animation:cat-stretch 2.8s ease-in-out;}
+.state-play .cat-art{animation:cat-play 1.2s ease-in-out;}
+.state-roll .cat-art{animation:cat-roll 1.5s ease-in-out;}
+.state-meow .cat-art{animation:cat-meow 1.1s ease-in-out;}
+.state-yawn .cat-art{animation:cat-yawn 2.8s ease-in-out;}
+.state-groom .cat-art,.state-scratch .cat-art{animation:cat-groom 1s ease-in-out infinite;}
+@keyframes cat-breathe{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-2px) scaleY(1.018)}}
+@keyframes tail-sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(9deg)}}
+@keyframes cat-walk{from{transform:translateY(0) rotate(-1deg)}to{transform:translateY(-5px) rotate(1deg)}}
+@keyframes cat-run{from{transform:translateY(1px) scaleY(.96)}to{transform:translateY(-8px) scaleY(1.04)}}
+@keyframes cat-jump{0%,100%{transform:translateY(0)}45%{transform:translateY(-35px) scale(1.04,.96)}}
+@keyframes cat-land{0%{transform:translateY(-18px)}45%{transform:translateY(4px) scaleY(.9)}100%{transform:translateY(0)}}
+@keyframes cat-sleep{0%,100%{transform:scaleY(1) translateY(0)}50%{transform:scaleY(.97) translateY(2px)}}
+@keyframes cat-stretch{0%,100%{transform:scaleY(1)}40%{transform:scaleY(.82) translateY(8px)}}
+@keyframes cat-play{0%,100%{transform:rotate(0)}35%{transform:rotate(-8deg) translateY(-5px)}65%{transform:rotate(7deg) translateY(2px)}}
+@keyframes cat-roll{0%,100%{transform:rotate(0)}50%{transform:rotate(180deg) scale(.9)}}
+@keyframes cat-meow{0%,100%{transform:translateY(0)}35%{transform:translateY(-5px) scale(1.02)}}
+@keyframes cat-yawn{0%,100%{transform:scale(1)}45%{transform:scale(1.04,.96)}}
+@keyframes cat-groom{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg) translateY(-2px)}}
+@media (prefers-reduced-motion:reduce){.cat-art,.cat-tail{animation:none!important}}
