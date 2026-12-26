@@ -63,13 +63,39 @@ class Cat {
     this.el = document.createElement('div');
     this.el.className = 'cat' + (mini ? ' mini' : '');
     
-    // Instead of SVG, we use an img tag pointing to the extracted sprites
-    this.el.innerHTML = `<div class="cat-bubble"></div><div class="cat-spin"><div class="cat-flip"><img class="cat-img" src="cat1.gif" alt="cat" /></div></div><div class="cat-shadow"></div>`;
+    // One consistent, scalable cat illustration. The previous sprite extraction mixed
+    // head-only crops, captions and unrelated poses, so animations changed the cat.
+    this.el.innerHTML = `<div class="cat-bubble"></div><div class="cat-spin"><div class="cat-flip">
+      <svg class="cat-art" viewBox="0 0 260 190" role="img" aria-label="Fluffy black ragdoll cat">
+        <defs>
+          <linearGradient id="fur" x2="0" y2="1"><stop stop-color="#303039"/><stop offset=".55" stop-color="#17171e"/><stop offset="1" stop-color="#09090d"/></linearGradient>
+          <linearGradient id="ruff" x2="0" y2="1"><stop stop-color="#41414b"/><stop offset="1" stop-color="#17171e"/></linearGradient>
+        </defs>
+        <path class="cat-tail" d="M73 133 C34 147 18 126 25 98 C29 79 48 77 59 91 C69 104 53 113 45 105 C38 99 43 91 49 94 C35 71 12 82 10 105 C5 147 37 169 81 153Z" fill="url(#fur)" stroke="#08080b" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M55 145 C53 112 75 91 119 89 C163 87 195 107 205 151 L199 165 L62 165Z" fill="url(#fur)" stroke="#08080b" stroke-width="3"/>
+        <path d="M105 99 C91 119 91 145 111 165 L147 165 C164 143 165 119 149 99 C140 87 117 87 105 99Z" fill="url(#ruff)" opacity=".95"/>
+        <path d="M81 75 L76 25 Q75 14 86 23 L116 50Z" fill="#17171e" stroke="#08080b" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M151 49 L183 21 Q194 14 192 29 L185 78Z" fill="#17171e" stroke="#08080b" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M84 36 L85 25 L106 49Z M166 47 L188 26 L181 61Z" fill="#a9788c"/>
+        <path d="M70 81 C71 48 97 36 132 37 C168 36 194 55 194 88 C194 121 168 137 132 137 C96 137 69 116 70 81Z" fill="url(#fur)" stroke="#08080b" stroke-width="3"/>
+        <path d="M78 98 Q64 119 78 124 L91 111 M184 99 Q199 119 185 125 L173 111" fill="none" stroke="#393943" stroke-width="7" stroke-linecap="round"/>
+        <path d="M99 83 Q111 72 123 84" fill="none" stroke="#07070a" stroke-width="4" stroke-linecap="round"/>
+        <path d="M143 84 Q155 72 168 83" fill="none" stroke="#07070a" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="111" cy="91" rx="9" ry="12" fill="#9edcff"/><ellipse cx="156" cy="91" rx="9" ry="12" fill="#9edcff"/>
+        <ellipse cx="113" cy="92" rx="3" ry="7" fill="#101018"/><ellipse cx="158" cy="92" rx="3" ry="7" fill="#101018"/>
+        <circle cx="115" cy="87" r="2.5" fill="#fff"/><circle cx="160" cy="87" r="2.5" fill="#fff"/>
+        <path d="M130 105 L137 105 L133.5 110Z" fill="#d88d9f"/><path d="M133 110 Q127 117 120 113 M134 110 Q141 117 148 113" fill="none" stroke="#08080b" stroke-width="2.5" stroke-linecap="round"/>
+        <g fill="none" stroke="#777783" stroke-width="1.8" stroke-linecap="round"><path d="M91 108 L57 101 M91 114 L54 116 M174 108 L211 100 M174 114 L215 116"/></g>
+        <path d="M79 124 l-8 13 13-5 4 13 8-13 M177 124 l8 13-13-5-4 13-8-13" fill="#202029"/>
+        <path d="M90 151 Q104 162 115 151 M151 151 Q164 162 176 151" fill="none" stroke="#08080b" stroke-width="5" stroke-linecap="round"/>
+        <path d="M104 164 Q132 173 160 164" fill="none" stroke="#09090d" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </div></div><div class="cat-shadow"></div>`;
     slot.appendChild(this.el);
     this.spinEl = this.el.querySelector('.cat-spin');
     this.flipEl = this.el.querySelector('.cat-flip');
     this.bubbleEl = this.el.querySelector('.cat-bubble');
-    this.imgEl = this.el.querySelector('.cat-img');
+    this.artEl = this.el.querySelector('.cat-art');
 
     this.state = loopId || 'idle';
     this.stateTime = 0;
@@ -84,6 +110,7 @@ class Cat {
   setState(id, silent=false){
     if(!ANIM[id]) return;
     this.state = id; this.stateTime = 0; this.particleT = 0.4;
+    this.el.className = 'cat' + (this.mini ? ' mini' : '') + ' state-' + id;
     this.locked = !ANIM[id].loop;
     
     if(id === 'meow' && !silent) playMeow();
@@ -123,16 +150,6 @@ class Cat {
         this.setState('idle');
         p = 0;
       }
-    }
-
-    // Select the correct image frame for the current state
-    const imgs = STATE_IMGS[this.state] || STATE_IMGS['idle'];
-    // Cycle through images based on progress p
-    const frameIdx = Math.floor(p * imgs.length * (anim.loop ? 2 : 1)) % imgs.length;
-    const currentSrc = imgs[frameIdx];
-    
-    if(this.imgEl.getAttribute('src') !== currentSrc) {
-      this.imgEl.setAttribute('src', currentSrc);
     }
 
     let spin = 0, bobY = 0;
