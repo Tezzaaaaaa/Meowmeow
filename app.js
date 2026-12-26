@@ -1,71 +1,93 @@
-/* Meowmeow — black ragdoll cat cursor
-   16 animations replicated from the reference sheet, re-drawn as SVG.
-   No images: one procedural SVG cat, posed per-frame in JS. */
+/* Meowmeow — Kefe black ragdoll cat cursor
+   Re-drawn as an American Dad style shaggy black ragdoll (no white chest, huge white eyes). */
 
 const ANIMATIONS = [
-  { id:'idle',      label:'Idle',         frames:16, total:32, duration:4,    loop:true,  desc:'Breathing, blinking, tail sway. His default state.' },
-  { id:'walk',      label:'Walk',         frames:16, total:16, duration:0.72, loop:true,  desc:'Diagonal leg cycle, gentle bob. Shown when you move slowly.' },
-  { id:'run',       label:'Run',          frames:12, total:12, duration:0.44, loop:true,  desc:'Gallop gait, ears back, body stretched. Shown when you move fast.' },
-  { id:'sit',       label:'Sit',          frames:16, total:32, duration:4,    loop:true,  desc:'Sits up, tail wrapped round, watches you.' },
-  { id:'loading',   label:'Loading',      frames:16, total:32, duration:3.2,  loop:true,  desc:'Sitting with a paw up, waiting for the page.' },
-  { id:'lie',       label:'Lie down',     frames:16, total:32, duration:2.1,  loop:true,  desc:'Flops down, legs tucked, head low.' },
-  { id:'sleep',     label:'Sleep',        frames:16, total:32, duration:3.6,  loop:true,  desc:'Eyes shut, slow deep breathing, Zzz.' },
-  { id:'wake',      label:'Wake up',      frames:16, total:42, duration:2.8,  loop:false, desc:'Lie → sit → stand, with a big yawn and a shake.' },
-  { id:'leftPaw',   label:'Left paw',     frames:16, total:16, duration:0.42, loop:false, desc:'Raises his left front paw. Click the floor.' },
-  { id:'rightPaw',  label:'Right paw',    frames:16, total:16, duration:0.42, loop:false, desc:'Raises his right front paw. Click again.' },
-  { id:'bothPaws',  label:'Both paws',    frames:16, total:20, duration:0.52, loop:false, desc:'Both paws up — begging for treats.' },
-  { id:'spinFall',  label:'Spin & fall',  frames:16, total:48, duration:3.6,  loop:false, desc:'Spins 360°, then flops over. Double-click him.' },
-  { id:'purrTurn',  label:'Purr & turn',  frames:16, total:40, duration:2.6,  loop:false, desc:'Vibrates with purrs, hearts, and turns around.' },
-  { id:'stretch',   label:'Stretch',      frames:16, total:24, duration:2.8,  loop:false, desc:'Front-leg stretch, body long, tail up.' },
-  { id:'meow',      label:'Meow',         frames:16, total:28, duration:1.1,  loop:false, desc:'Head up, mouth wide, “meow!” Click him.' },
-  { id:'roll',      label:'Roll',         frames:16, total:24, duration:0.64, loop:false, desc:'Rolls right over onto his back.' },
+  { id:'idle',      label:'Idle',         frames:16, total:32, duration:4,    loop:true,  desc:'Sits quietly, breathing and blinking.' },
+  { id:'walk',      label:'Walk',         frames:16, total:16, duration:0.72, loop:true,  desc:'Walking smoothly.' },
+  { id:'run',       label:'Run',          frames:12, total:12, duration:0.44, loop:true,  desc:'Running fast to catch the cursor.' },
+  { id:'sit',       label:'Sit',          frames:16, total:32, duration:4,    loop:true,  desc:'Sits up attentively.' },
+  { id:'look',      label:'Look Around',  frames:16, total:32, duration:3.2,  loop:true,  desc:'Looks left, right, and up.' },
+  { id:'lie',       label:'Lie down',     frames:16, total:32, duration:2.1,  loop:true,  desc:'Flops down, ready to rest.' },
+  { id:'sleep',     label:'Sleep',        frames:16, total:32, duration:3.6,  loop:true,  desc:'Sleeping peacefully (Zzz).' },
+  { id:'stretch',   label:'Stretch',      frames:16, total:24, duration:2.8,  loop:false, desc:'Big downward-dog stretch.' },
+  { id:'groom',     label:'Groom',        frames:16, total:32, duration:3.0,  loop:true,  desc:'Licks paw and washes face.' },
+  { id:'play',      label:'Play',         frames:16, total:24, duration:1.2,  loop:false, desc:'Swipes paw playfully.' },
+  { id:'jump',      label:'Jump',         frames:12, total:12, duration:0.6,  loop:false, desc:'Leaps up into the air.' },
+  { id:'land',      label:'Land',         frames:10, total:10, duration:0.5,  loop:false, desc:'Lands on paws softly.' },
+  { id:'roll',      label:'Roll Over',    frames:16, total:32, duration:1.5,  loop:false, desc:'Rolls onto his back for a belly rub.' },
+  { id:'scratch',   label:'Scratch Ear',  frames:16, total:20, duration:1.0,  loop:true,  desc:'Scratches ear with hind leg.' },
+  { id:'yawn',      label:'Yawn',         frames:16, total:42, duration:2.8,  loop:false, desc:'Wide open mouth and big yawn.' },
+  { id:'meow',      label:'Meow',         frames:16, total:28, duration:1.1,  loop:false, desc:'Happy little meow.' },
 ];
 const ANIM = Object.fromEntries(ANIMATIONS.map(a => [a.id, a]));
 const BUBBLES = {
-  idle:'', walk:'', run:'', sit:'…', loading:'loading…', lie:'', sleep:'Zzz',
-  wake:'yawn…', leftPaw:'paw!', rightPaw:'paw!', bothPaws:'please?', spinFall:'whee!',
-  purrTurn:'purrr…', stretch:'stretch~', meow:'meow!', roll:'roll!',
+  idle:'', walk:'', run:'', sit:'…', look:'?', lie:'', sleep:'Zzz',
+  stretch:'stretch~', groom:'mlem', play:'swish!', jump:'hup!', land:'plop',
+  roll:'belly rub?', scratch:'scritch', yawn:'yawn…', meow:'meow!'
 };
 
 const clamp = (v,a,b)=>Math.max(a,Math.min(b,v));
 const lerp = (a,b,t)=>a+(b-a)*t;
 const TAU = Math.PI*2;
 
-function legSVG(cls, fill){
-  return `<g class="c-leg ${cls}"><rect x="-8" y="0" width="16" height="30" rx="8" fill="${fill}"/><ellipse cx="2" cy="32" rx="11" ry="6" fill="${fill}"/></g>`;
-}
 function catSVG(){
   return `
   <svg class="cat-svg" viewBox="0 0 240 180" aria-hidden="true">
     <g class="c-body">
+      <!-- Tail -->
       <g class="c-tail">
-        <path d="M62 100 C34 96 14 74 18 44 C20 28 30 14 44 10 C40 24 42 36 50 46 C60 58 72 66 80 74 C86 86 78 100 62 100 Z" fill="url(#furGrad)"/>
-        <path d="M30 58 Q40 50 52 54 M26 38 Q36 30 46 34" stroke="#454552" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>
+        <path class="tail-shape" d="M80 85 C60 115 15 120 5 80 C-5 40 20 5 60 15 C85 20 95 60 80 85 Z" fill="#151515"/>
+        <path class="tail-fluff" d="M75 80 L65 100 L70 85 L50 115 L55 95 L25 105 L35 85 L5 80 L20 70 L0 50 L25 45 L15 25 L40 30 L45 5 L60 25 L75 10 L75 30 L95 35 L80 50 L95 70 Z" fill="#151515" stroke="#151515" stroke-width="4" stroke-linejoin="round"/>
       </g>
-      ${legSVG('leg-bf','url(#furFar)')}
-      ${legSVG('leg-ff','url(#furFar)')}
-      <path d="M58 108 Q50 80 80 66 Q110 52 142 62 Q170 72 174 96 Q178 122 152 136 Q118 150 86 140 Q60 132 58 108 Z" fill="url(#furGrad)"/>
-      <ellipse cx="105" cy="126" rx="38" ry="15" fill="#26262f" opacity=".55"/>
-      <path d="M148 92 Q170 100 168 122 Q162 140 144 134 Q136 118 142 104 Q145 96 148 92 Z" fill="url(#chestGrad)"/>
-      <path d="M150 108 L160 114 L150 120 L158 126" stroke="#b9b9c8" stroke-width="2" fill="none" stroke-linecap="round"/>
-      ${legSVG('leg-bn','url(#furGrad)')}
-      ${legSVG('leg-fn','url(#furGrad)')}
+      
+      <!-- Back legs -->
+      <g class="c-leg leg-bf"><rect x="-8" y="0" width="18" height="35" rx="9" fill="#0d0d0d"/><ellipse cx="1" cy="35" rx="14" ry="7" fill="#0d0d0d"/></g>
+      <g class="c-leg leg-bn"><rect x="-8" y="0" width="18" height="35" rx="9" fill="#151515"/><ellipse cx="1" cy="35" rx="14" ry="7" fill="#151515"/></g>
+
+      <!-- Front legs -->
+      <g class="c-leg leg-ff"><rect x="-7" y="0" width="16" height="30" rx="8" fill="#0d0d0d"/><ellipse cx="1" cy="30" rx="12" ry="6" fill="#0d0d0d"/></g>
+      <g class="c-leg leg-fn"><rect x="-7" y="0" width="16" height="30" rx="8" fill="#151515"/><ellipse cx="1" cy="30" rx="12" ry="6" fill="#151515"/></g>
+
+      <!-- Main body shaggy -->
+      <path class="body-shape" d="M60 125 C45 80 80 55 120 55 C160 55 180 80 185 120 C190 145 150 155 120 150 C80 145 65 140 60 125 Z" fill="#151515"/>
+      <path class="body-fluff" d="M60 125 L45 135 L55 115 L40 100 L65 90 L60 70 L80 65 L80 45 L105 55 L125 45 L145 55 L165 45 L170 65 L190 70 L180 90 L200 110 L185 125 L195 145 L175 140 L160 155 L140 145 Z" fill="#151515" stroke="#151515" stroke-width="6" stroke-linejoin="round"/>
+      
+      <!-- Head -->
       <g class="c-head">
-        <g class="c-ear ear-l"><path d="M152 40 L140 10 L170 26 Z" fill="url(#furGrad)"/><path d="M152 34 L146 18 L162 28 Z" fill="#7a5566"/></g>
-        <g class="c-ear ear-r"><path d="M186 34 L192 6 L210 28 Z" fill="url(#furGrad)"/><path d="M192 28 L196 14 L204 26 Z" fill="#7a5566"/></g>
-        <path d="M140 70 Q138 40 168 32 Q200 24 214 48 Q226 70 210 92 Q192 110 168 102 Q144 94 140 70 Z" fill="url(#furGrad)"/>
-        <path d="M142 84 L128 92 L144 96 L132 104 L150 104 Z" fill="url(#furGrad)"/>
-        <path d="M206 84 L220 90 L206 96 L218 102 L204 102 Z" fill="url(#furGrad)"/>
-        <path d="M168 32 L176 18 L184 30 L192 20 L198 34 Z" fill="#1e1e26"/>
-        <ellipse cx="182" cy="80" rx="7" ry="4" fill="#e88aa0" opacity=".35"/>
-        <ellipse cx="160" cy="82" rx="6" ry="3.5" fill="#e88aa0" opacity=".28"/>
-        <g class="c-eye2"><ellipse cx="166" cy="64" rx="6" ry="8" fill="url(#eyeGrad)" stroke="#121218" stroke-width="1.2"/><ellipse cx="166" cy="64" rx="2" ry="5" fill="#0a0a0f"/><circle cx="164" cy="61" r="1.6" fill="#fff"/></g>
-        <g class="c-eye"><ellipse cx="190" cy="62" rx="8" ry="10" fill="url(#eyeGrad)" stroke="#121218" stroke-width="1.5"/><ellipse cx="190" cy="62" rx="2.6" ry="6.5" fill="#0a0a0f"/><circle cx="187" cy="58" r="2.2" fill="#fff"/><circle cx="193" cy="66" r="1.2" fill="#fff" opacity=".8"/></g>
-        <ellipse cx="202" cy="84" rx="10" ry="7" fill="#3a3a46"/>
-        <path d="M202 76 L210 76 L206 82 Z" fill="#e88aa0" stroke="#b85a70" stroke-width="1"/>
-        <path d="M206 84 Q202 90 196 88 M206 84 Q210 90 214 88" stroke="#0f0f13" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-        <g class="c-mouth"><ellipse cx="205" cy="90" rx="7" ry="6" fill="#5a1f2e"/><ellipse cx="205" cy="93" rx="4" ry="3" fill="#e88aa0"/></g>
-        <path d="M214 80 L232 76 M214 84 L234 84 M214 88 L232 92" stroke="#d9d9e3" stroke-width="1" opacity=".8" stroke-linecap="round"/>
+        <!-- Ears -->
+        <g class="c-ear ear-l"><path d="M135 45 L120 10 L155 20 Z" fill="#151515"/><path d="M137 38 L126 18 L150 26 Z" fill="#e69eb2"/></g>
+        <g class="c-ear ear-r"><path d="M175 30 L195 5 L210 35 Z" fill="#151515"/><path d="M178 28 L191 14 L203 30 Z" fill="#e69eb2"/></g>
+        
+        <!-- Head base shaggy -->
+        <circle cx="165" cy="65" r="42" fill="#151515"/>
+        <path class="head-fluff" d="M125 65 L105 55 L128 75 L110 85 L135 95 L125 115 L155 105 L175 120 L190 100 L215 110 L200 85 L225 75 L195 60 Z" fill="#151515" stroke="#151515" stroke-width="4" stroke-linejoin="round"/>
+
+        <!-- Eyes -->
+        <g class="c-eye2"><circle cx="145" cy="55" r="16" fill="#fff" stroke="#111" stroke-width="1.5"/><circle class="pupil" cx="150" cy="55" r="3.5" fill="#111"/></g>
+        <g class="c-eye"><circle cx="180" cy="55" r="18" fill="#fff" stroke="#111" stroke-width="1.5"/><circle class="pupil" cx="175" cy="55" r="4" fill="#111"/></g>
+        
+        <g class="c-eyelids" style="display:none;">
+          <path d="M125 50 Q145 35 165 50 Q145 55 125 50 Z" fill="#151515"/>
+          <path d="M160 50 Q180 35 200 50 Q180 55 160 50 Z" fill="#151515"/>
+        </g>
+
+        <!-- Nose & Mouth -->
+        <path d="M160 70 L166 70 L163 74 Z" fill="#222"/>
+        <g class="c-mouth-group">
+          <!-- closed mouth -->
+          <path class="c-mouth-closed" d="M163 74 Q157 80 151 78 M163 74 Q169 80 175 78" stroke="#222" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <!-- open mouth (for yawn/meow) -->
+          <g class="c-mouth-open" opacity="0">
+             <ellipse cx="163" cy="82" rx="7" ry="9" fill="#30151c"/>
+             <path d="M157 86 Q163 80 169 86 Q163 92 157 86 Z" fill="#e69eb2"/>
+          </g>
+        </g>
+
+        <!-- Whiskers -->
+        <g class="c-whiskers" stroke="#333" stroke-width="1.5" fill="none" stroke-linecap="round">
+          <path d="M132 70 L102 65 M132 75 L97 75 M135 80 L102 85"/>
+          <path d="M193 70 L223 65 M193 75 L228 75 M190 80 L223 85"/>
+        </g>
       </g>
     </g>
   </svg>`;
@@ -91,13 +113,15 @@ class Cat {
     this.earR = this.el.querySelector('.ear-r');
     this.eyeEl = this.el.querySelector('.c-eye');
     this.eye2El = this.el.querySelector('.c-eye2');
-    this.mouthEl = this.el.querySelector('.c-mouth');
+    this.eyelidsEl = this.el.querySelector('.c-eyelids');
+    this.mouthClosed = this.el.querySelector('.c-mouth-closed');
+    this.mouthOpen = this.el.querySelector('.c-mouth-open');
     this.legs = {};
     LEG_ORDER.forEach(k => this.legs[k] = this.el.querySelector('.'+k));
 
     this.state = loopId || 'idle';
     this.stateTime = 0;
-    this.locked = false;       // one-shot animation in progress (main cat)
+    this.locked = false;       // one-shot animation in progress
     this.facing = 1;
     this.sitAmt = 0; this.lieAmt = 0;
     this.blinkT = 1 + Math.random()*2; this.blink = 0;
@@ -112,16 +136,13 @@ class Cat {
     this.state = id; this.stateTime = 0; this.particleT = 0.4;
     this.locked = !ANIM[id].loop;
     if(id === 'meow' && !silent) playMeow();
-    if(id === 'purrTurn' && !silent) playPurr();
     if(id === 'roll' && !silent) playRoll();
     this.updateBubble();
     if(this.onDone) this.onDone(id);
   }
 
   updateBubble(){
-    const txt = this.state === 'loading'
-      ? 'loading' + '.'.repeat(1 + Math.floor(this.stateTime*2) % 3)
-      : (BUBBLES[this.state] || '');
+    const txt = BUBBLES[this.state] || '';
     if(txt !== this.bubbleText){
       this.bubbleText = txt;
       this.bubbleEl.textContent = txt;
@@ -146,20 +167,17 @@ class Cat {
     if(this.stateTime >= anim.duration){
       if(anim.loop || this.loopId){
         this.stateTime %= anim.duration; p = clamp(this.stateTime / anim.duration, 0, 1);
-        this.updateBubble();
       } else {
         this.locked = false;
         this.setState('idle');
         p = 0;
       }
     }
-    if(this.state === 'loading') this.updateBubble();
 
     const t = this.stateTime;
-    // pose defaults
     let bobY=0, bodyRot=0, bodySX=1, bodySY=1, headRot=0, headX=0, headY=0;
-    let tailRot=0, earL=0, earR=0, mouth=0.02, eyeSY=1, eyeSX=1, spin=0, vibrate=0;
-    let legRot=[0,0,0,0], legSY=[1,1,1,1], legLift=[0,0,0,0];
+    let tailRot=0, earL=0, earR=0, mouthO=0, eyeSY=1, eyeSX=1, spin=0, vibrate=0;
+    let legRot=[0,0,0,0], legSY=[1,1,1,1], legLift=[0,0,0,0], legX=[0,0,0,0];
     let targetSit=0, targetLie=0;
 
     switch(this.state){
@@ -189,10 +207,9 @@ class Cat {
         tailRot = 16 + Math.sin(t*1.2)*6; headRot = Math.sin(t*0.8)*3;
         break;
       }
-      case 'loading': {
-        targetSit = 1; headRot = 8 + Math.sin(t*2)*3;
-        legRot[3] = -52 + Math.sin(t*4)*16; legLift[3] = -8 + Math.sin(t*4)*4;
-        tailRot = 10; eyeSX = 1.1;
+      case 'look': {
+        targetSit = 1; tailRot = 16;
+        headRot = Math.sin(t*1.5)*15; headY = Math.sin(t*3)*5 - 5;
         break;
       }
       case 'lie': {
@@ -207,59 +224,60 @@ class Cat {
         if(this.particleT <= 0){ this.particleT = 1.3; this.spawnParticle('Z', '#2a7ab8', 18, -14); }
         break;
       }
-      case 'wake': {
-        if(p < 0.4){ targetLie = 1; mouth = Math.sin(p/0.4*Math.PI); eyeSY = 0.15; }
-        else if(p < 0.7){ targetSit = 1; mouth = Math.sin((p-0.4)/0.3*Math.PI)*0.9;
-          legRot[2] = legRot[3] = -30*Math.sin((p-0.4)/0.3*Math.PI); eyeSY = 0.5; }
-        else { headRot = Math.sin((p-0.7)*22)*7*(1-p); eyeSY = 1; }
-        break;
-      }
-      case 'leftPaw': {
-        const r = Math.sin(p*Math.PI);
-        legRot[3] = -58*r; legLift[3] = -12*r; headRot = -10*r; targetSit = 0.3;
-        break;
-      }
-      case 'rightPaw': {
-        const r = Math.sin(p*Math.PI);
-        legRot[2] = -58*r; legLift[2] = -12*r; headRot = 10*r; targetSit = 0.3;
-        break;
-      }
-      case 'bothPaws': {
-        const r = Math.sin(p*Math.PI);
-        legRot[2] = legRot[3] = -52*r; legLift[2] = legLift[3] = -10*r;
-        targetSit = 0.7; headRot = -12*r; eyeSX = eyeSY = 1.18; mouth = 0.25*r;
-        break;
-      }
-      case 'spinFall': {
-        if(p < 0.35){ spin = (p/0.35)*360; bobY = -Math.sin(p/0.35*Math.PI)*10; }
-        else { spin = 360; targetLie = (p-0.35)/0.65; bobY = Math.sin((p-0.35)*9)*2*(1-p);
-          this.particleT -= dt;
-          if(this.particleT <= 0){ this.particleT = 0.5; this.spawnParticle('✦', '#e8a13a', 24, -6); } }
-        break;
-      }
-      case 'purrTurn': {
-        vibrate = Math.sin(t*42)*1.4; eyeSY = 0.55; mouth = 0.3;
-        tailRot = Math.sin(t*10)*16; headRot = Math.sin(t*3)*5;
-        if(p > 0.4 && p < 0.62) spin = ((p-0.4)/0.22)*360;
-        else if(p >= 0.62) spin = 360;
-        this.particleT -= dt;
-        if(this.particleT <= 0){ this.particleT = 0.45; this.spawnParticle('♥', '#e88aa0', Math.random()*30-10, -8); }
-        break;
-      }
       case 'stretch': {
         const s = Math.sin(p*Math.PI);
         bodySX = 1 + s*0.22; bodyRot = s*8; bobY = s*4;
         legRot[2] = legRot[3] = -38*s; headY = s*10; headRot = s*14; tailRot = -20*s;
         break;
       }
-      case 'meow': {
-        const s = Math.sin(p*Math.PI);
-        headRot = -18*s; headY = -6*s; mouth = s; tailRot = -16*s; earL = earR = -6*s;
+      case 'groom': {
+        targetSit = 1;
+        const lick = Math.abs(Math.sin(t*6));
+        legRot[3] = -50 - lick*15; legLift[3] = -20;
+        headRot = -10 - lick*8; headY = lick*5; headX = -10; mouthO = lick;
+        break;
+      }
+      case 'play': {
+        targetSit = 0.4;
+        const swipe = Math.sin(p*Math.PI);
+        legRot[3] = -70*swipe; legLift[3] = -25*swipe;
+        headRot = -10*swipe; headY = -5*swipe; tailRot = swipe*20;
+        break;
+      }
+      case 'jump': {
+        const up = Math.sin(p*Math.PI);
+        bobY = -up*40; bodyRot = -up*15; legRot = [30*up, 30*up, -20*up, -20*up];
+        tailRot = -30*up; headRot = -up*10; headY = -up*10;
+        break;
+      }
+      case 'land': {
+        const down = Math.sin(p*Math.PI);
+        bobY = down*10; legSY = [1-down*0.3, 1-down*0.3, 1-down*0.3, 1-down*0.3];
+        headY = down*5; tailRot = down*15;
         break;
       }
       case 'roll': {
         spin = p*360; bobY = -Math.sin(p*Math.PI)*8;
         legRot = [40,40,40,40]; legSY = [0.6,0.6,0.6,0.6]; bodySY = 0.92;
+        break;
+      }
+      case 'scratch': {
+        targetSit = 0.8;
+        const s = Math.abs(Math.sin(t*15));
+        legRot[0] = -50 - s*20; legLift[0] = -15; legX[0] = 20;
+        headRot = 15; headY = 10; earL = -20*s;
+        break;
+      }
+      case 'yawn': {
+        targetLie = 1; 
+        const s = Math.sin(p*Math.PI);
+        headRot = -15*s; headY = -8*s; mouthO = s; eyeSY = 1 - 0.9*s;
+        earL = earR = -10*s;
+        break;
+      }
+      case 'meow': {
+        const s = Math.sin(p*Math.PI);
+        headRot = -18*s; headY = -6*s; mouthO = s; tailRot = -16*s; earL = earR = -6*s;
         break;
       }
     }
@@ -293,16 +311,25 @@ class Cat {
     this.bodyEl.setAttribute('transform',
       `translate(${112+vibrate} ${102+bobY}) rotate(${bodyRot}) scale(${bodySX} ${bodySY}) translate(-112 -102)`);
     this.tailEl.setAttribute('transform', `translate(58 98) rotate(${tailRot}) translate(-58 -98)`);
-    this.headEl.setAttribute('transform', `translate(${168+headX} ${78+headY}) rotate(${headRot}) translate(-168 -78)`);
-    this.earL.setAttribute('transform', `translate(152 38) rotate(${earL}) translate(-152 -38)`);
-    this.earR.setAttribute('transform', `translate(192 32) rotate(${earR}) translate(-192 -32)`);
-    this.eyeEl.setAttribute('transform', `translate(190 62) scale(${eyeSX} ${eyeSY}) translate(-190 -62)`);
-    this.eye2El.setAttribute('transform', `translate(166 64) scale(${eyeSX} ${eyeSY}) translate(-166 -64)`);
-    this.mouthEl.setAttribute('transform', `translate(205 90) scale(1 ${Math.max(0.02, mouth)}) translate(-205 -90)`);
+    this.headEl.setAttribute('transform', `translate(${165+headX} ${65+headY}) rotate(${headRot}) translate(-165 -65)`);
+    this.earL.setAttribute('transform', `translate(135 45) rotate(${earL}) translate(-135 -45)`);
+    this.earR.setAttribute('transform', `translate(175 30) rotate(${earR}) translate(-175 -30)`);
+    this.eyeEl.setAttribute('transform', `translate(180 55) scale(${eyeSX} ${eyeSY}) translate(-180 -55)`);
+    this.eye2El.setAttribute('transform', `translate(145 55) scale(${eyeSX} ${eyeSY}) translate(-145 -55)`);
+    
+    if(mouthO > 0.1){
+      this.mouthClosed.style.display = 'none';
+      this.mouthOpen.setAttribute('opacity', mouthO);
+      this.mouthOpen.setAttribute('transform', `translate(163 82) scale(1 ${mouthO}) translate(-163 -82)`);
+    } else {
+      this.mouthClosed.style.display = 'block';
+      this.mouthOpen.setAttribute('opacity', 0);
+    }
+
     LEG_ORDER.forEach((key, i)=>{
       const [hx, hy] = HIPS[key];
       this.legs[key].setAttribute('transform',
-        `translate(${hx} ${hy+legLift[i]}) rotate(${legRot[i]}) scale(1 ${legSY[i]})`);
+        `translate(${hx+legX[i]} ${hy+legLift[i]}) rotate(${legRot[i]}) scale(1 ${legSY[i]})`);
     });
 
     if(this.progressEl) this.progressEl.style.width = (p*100) + '%';
@@ -310,7 +337,7 @@ class Cat {
   }
 }
 
-/* ---------- sound (synthesised, no files) ---------- */
+/* ---------- sound ---------- */
 let actx = null, soundOn = false;
 function audio(){ if(!actx) actx = new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==='suspended') actx.resume(); return actx; }
 function playMeow(){
@@ -327,20 +354,7 @@ function playMeow(){
     o.connect(f); f.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t+0.45);
   }catch(e){}
 }
-function playPurr(){
-  if(!soundOn) return;
-  try{
-    const ctx = audio(), t = ctx.currentTime;
-    const o = ctx.createOscillator(), g = ctx.createGain(), lfo = ctx.createOscillator(), lg = ctx.createGain();
-    o.type='sine'; o.frequency.value = 52;
-    lfo.type='sine'; lfo.frequency.value = 24; lg.gain.value = 0.07;
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.1, t+0.15);
-    g.gain.setValueAtTime(0.1, t+1.1); g.gain.linearRampToValueAtTime(0, t+1.5);
-    lfo.connect(lg); lg.connect(g.gain);
-    o.connect(g); g.connect(ctx.destination); o.start(t); lfo.start(t); o.stop(t+1.6); lfo.stop(t+1.6);
-  }catch(e){}
-}
-function playRoll(){ /* soft whoosh */ 
+function playRoll(){
   if(!soundOn) return;
   try{
     const ctx = audio(), t = ctx.currentTime;
@@ -365,8 +379,7 @@ const CAT_W = 190, CAT_H = 150;
 let pos = { x: 120, y: 300 }, vel = { x:0, y:0 };
 let target = { x: pos.x, y: pos.y };
 let followOn = true, trailOn = true, speedFactor = 1;
-let idleTime = 0, manualTimer = 0, pawSide = 0, trailT = 0, hasMoved = false;
-let pointerInside = false;
+let idleTime = 0, manualTimer = 0, trailT = 0, pointerInside = false;
 
 function roomSize(){ return { w: room.clientWidth, h: room.clientHeight }; }
 function clampPos(p){
@@ -402,14 +415,11 @@ function trigger(id){
 }
 
 room.addEventListener('pointermove', (e)=>{
-  pointerInside = true; hasMoved = true;
-  roomHint.classList.add('gone');
+  pointerInside = true; roomHint.classList.add('gone');
   const r = room.getBoundingClientRect();
   const px = e.clientX - r.left, py = e.clientY - r.top;
   target = clampPos({ x: px - CAT_W/2, y: py - CAT_H*0.55 });
-  if(mainCat.state === 'sleep' && !mainCat.locked){
-    trigger('wake');
-  }
+  if(mainCat.state === 'sleep' && !mainCat.locked){ trigger('yawn'); }
 });
 room.addEventListener('pointerleave', ()=>{ pointerInside = false; });
 room.addEventListener('pointerdown', (e)=>{
@@ -422,11 +432,10 @@ room.addEventListener('pointerdown', (e)=>{
     mainCat.spawnParticle('♥', '#e88aa0', 10, -12);
   } else {
     mainCat.facing = px >= cx ? 1 : -1;
-    pawSide = 1 - pawSide;
-    trigger(pawSide ? 'rightPaw' : 'leftPaw');
+    trigger('play');
   }
 });
-room.addEventListener('dblclick', ()=> trigger('spinFall'));
+room.addEventListener('dblclick', ()=> trigger('roll'));
 window.addEventListener('resize', placeCat);
 
 /* controls */
@@ -450,7 +459,7 @@ speedInput.addEventListener('input', ()=>{
   speedFactor = speedInput.value / 100;
   document.getElementById('speedVal').textContent = speedInput.value + '%';
 });
-document.getElementById('btnWake').addEventListener('click', ()=>trigger('wake'));
+document.getElementById('btnWake').addEventListener('click', ()=>trigger('yawn'));
 document.getElementById('btnReset').addEventListener('click', ()=>{
   const { w, h } = roomSize();
   pos = { x: w/2 - CAT_W/2, y: h - CAT_H - 40 }; target = { ...pos }; vel = {x:0,y:0};
@@ -464,10 +473,11 @@ window.addEventListener('keydown', (e)=>{
   if(e.target.matches('input,textarea')) return;
   const k = e.key.toLowerCase();
   if(e.key === ' '){ e.preventDefault(); trigger('meow'); }
-  else if(k === 'p') trigger('purrTurn');
   else if(k === 'r') trigger('roll');
   else if(k === 's') trigger('stretch');
-  else if(k === 'escape') trigger('wake');
+  else if(k === 'j') trigger('jump');
+  else if(k === 'p') trigger('play');
+  else if(k === 'escape') trigger('yawn');
 });
 
 /* main loop */
@@ -510,7 +520,6 @@ function frame(now){
   pos.x += vel.x*dt; pos.y += vel.y*dt;
   if(Math.abs(vel.x) > 12) mainCat.facing = vel.x > 0 ? 1 : -1;
 
-  // paw trail
   if(speed > 40 && (mainCat.state === 'walk' || mainCat.state === 'run')){
     trailT -= dt;
     if(trailT <= 0){ trailT = mainCat.state === 'run' ? 0.09 : 0.16; spawnPawPrint(); }
@@ -524,7 +533,6 @@ function frame(now){
   hudSpeed.textContent = Math.round(speed) + ' px/s';
   hudPos.textContent = `${Math.round(pos.x)}, ${Math.round(pos.y)}`;
 
-  // sheet cats
   sheetCats.forEach(c => c.update(dt));
   heroCats.forEach(c => c.update(dt));
 
@@ -548,8 +556,7 @@ ANIMATIONS.forEach(a=>{
   cat.progressEl = card.querySelector('.progress i');
   sheetCats.push(cat);
 });
-document.getElementById('sheetFrames').textContent =
-  ANIMATIONS.reduce((s,a)=>s+a.frames,0);
+document.getElementById('sheetFrames').textContent = ANIMATIONS.reduce((s,a)=>s+a.frames,0);
 document.getElementById('sheetCount').textContent = ANIMATIONS.length;
 
 const heroStrip = document.getElementById('heroStrip');
@@ -562,8 +569,8 @@ const heroCats = [];
   heroCats.push(new Cat(d, { mini:true, loopId:id }));
 });
 
-/* boot: loading, then idle */
-mainCat.setState('loading');
-manualTimer = 3.3;
-setTimeout(()=>{ if(mainCat.state === 'loading'){ mainCat.setState('idle'); manualTimer = 0; } }, 3400);
+/* boot */
+mainCat.setState('sit');
+manualTimer = 1.0;
+setTimeout(()=>{ if(mainCat.state === 'sit'){ mainCat.setState('idle'); manualTimer = 0; } }, 1000);
 requestAnimationFrame(frame);
