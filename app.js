@@ -47,6 +47,16 @@ const STATE_IMGS = {
   meow: ['assets/cat_5.png', 'assets/cat_6.png']
 };
 
+// Preload all images to prevent flickering
+const PRELOADED = {};
+Object.values(STATE_IMGS).flat().forEach(src => {
+  if(!PRELOADED[src]){
+    const img = new Image();
+    img.src = src;
+    PRELOADED[src] = img;
+  }
+});
+
 class Cat {
   constructor(slot, { mini=false, loopId=null, onDone=null } = {}){
     this.mini = mini; this.loopId = loopId; this.onDone = onDone;
