@@ -6,7 +6,7 @@ A fluffy black ragdoll desktop companion and cursor-following cat playground.
 
 ## Character
 
-Meowmeow uses the original supplied nine-frame animated ragdoll GIF at `assets/C24951A4-5C27-4954-B76E-847FD8ECDD02.gif`? No—the canonical artwork file is `assets/C24951A4-A1D1-4315-AFEB-DAECCF366CFC.gif`. This preserves the exact shaggy silhouette, plume tail, pink inner ears, round white eyes, whiskers and facial expressions from the reference instead of approximating the cat with generated SVG shapes.
+Meowmeow uses the original supplied nine-frame animated ragdoll GIF at `assets/C24951A4-A1D1-4315-AFEB-DAECCF366CFC.gif`. This preserves the exact shaggy silhouette, plume tail, pink inner ears, round white eyes, whiskers and facial expressions from the reference instead of approximating the cat with generated SVG shapes.
 
 ## Animation system
 
