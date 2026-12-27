@@ -38,13 +38,13 @@ class Cat {
       <svg class="cat-art" viewBox="0 0 280 210" role="img" aria-label="Fluffy black ragdoll cat">
         <defs>
           <linearGradient id="coat" x2=".2" y2="1"><stop stop-color="#41414b"/><stop offset=".42" stop-color="#24242d"/><stop offset="1" stop-color="#09090e"/></linearGradient>
-          <linearGradient id="chest" x2="0" y2="1"><stop stop-color="#565660"/><stop offset="1" stop-color="#17171f"/></linearGradient>
+          <linearGradient id="chest" x2="0" y2="1"><stop stop-color="#d9d8df"/><stop offset=".42" stop-color="#85848e"/><stop offset="1" stop-color="#30303a"/></linearGradient>
           <radialGradient id="eye"><stop stop-color="#e9fbff"/><stop offset=".65" stop-color="#a9e2ff"/><stop offset="1" stop-color="#63a8d2"/></radialGradient>
         </defs>
         <g id="tail"><path d="M87 153 C48 177 20 153 23 121 C25 94 51 83 69 102 C83 117 68 135 55 125 C46 118 52 107 59 111 C43 91 29 112 38 135 C48 159 73 153 98 137Z" fill="url(#coat)" stroke="#08080c" stroke-width="4" stroke-linejoin="round"/><path d="M36 116q-7-18 8-25m-4 47q14 10 28 1" fill="none" stroke="#555560" stroke-width="2" opacity=".45"/></g>
         <g id="body">
           <path d="M66 151 C61 119 84 94 124 91 C174 87 211 110 218 153 L214 179 Q207 188 192 183 L78 183 Q61 179 66 151Z" fill="url(#coat)" stroke="#08080c" stroke-width="4"/>
-          <path d="M105 108 C91 127 97 161 116 181 L165 181 C185 153 180 122 158 105 C145 94 118 96 105 108Z" fill="url(#chest)"/>
+          <path d="M105 108 C91 127 97 161 116 181 L165 181 C185 153 180 122 158 105 C145 94 118 96 105 108Z" fill="url(#chest)" stroke="#17171f" stroke-width="1.5"/>
           <path d="M105 119l-10 18 15-7 2 20 13-18 10 22 8-22 14 18 2-20 15 7-10-18" fill="#353540" opacity=".9"/>
         </g>
         <g id="legs" fill="url(#coat)" stroke="#08080c" stroke-width="3.5" stroke-linejoin="round">
