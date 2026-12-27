@@ -35,39 +35,45 @@ class Cat {
     // One consistent, scalable cat illustration. The previous sprite extraction mixed
     // head-only crops, captions and unrelated poses, so animations changed the cat.
     this.el.innerHTML = `<div class="cat-bubble"></div><div class="cat-spin"><div class="cat-flip">
-      <svg class="cat-art" viewBox="0 0 280 210" role="img" aria-label="Fluffy black ragdoll cat">
+      <svg class="cat-art" viewBox="0 0 280 210" role="img" aria-label="Fluffy shaggy black ragdoll cat">
         <defs>
-          <linearGradient id="coat" x2=".2" y2="1"><stop stop-color="#41414b"/><stop offset=".42" stop-color="#24242d"/><stop offset="1" stop-color="#09090e"/></linearGradient>
-          <linearGradient id="chest" x2="0" y2="1"><stop stop-color="#d9d8df"/><stop offset=".42" stop-color="#85848e"/><stop offset="1" stop-color="#30303a"/></linearGradient>
-          <radialGradient id="eye"><stop stop-color="#e9fbff"/><stop offset=".65" stop-color="#a9e2ff"/><stop offset="1" stop-color="#63a8d2"/></radialGradient>
+          <linearGradient id="coat" x2=".2" y2="1"><stop stop-color="#242329"/><stop offset=".55" stop-color="#111115"/><stop offset="1" stop-color="#08080b"/></linearGradient>
+          <linearGradient id="fur" x2="0" y2="1"><stop stop-color="#29282e"/><stop offset="1" stop-color="#0b0b0e"/></linearGradient>
         </defs>
-        <g id="tail"><path d="M87 153 C48 177 20 153 23 121 C25 94 51 83 69 102 C83 117 68 135 55 125 C46 118 52 107 59 111 C43 91 29 112 38 135 C48 159 73 153 98 137Z" fill="url(#coat)" stroke="#08080c" stroke-width="4" stroke-linejoin="round"/><path d="M36 116q-7-18 8-25m-4 47q14 10 28 1" fill="none" stroke="#555560" stroke-width="2" opacity=".45"/></g>
-        <g id="body">
-          <path d="M66 151 C61 119 84 94 124 91 C174 87 211 110 218 153 L214 179 Q207 188 192 183 L78 183 Q61 179 66 151Z" fill="url(#coat)" stroke="#08080c" stroke-width="4"/>
-          <path d="M105 108 C91 127 97 161 116 181 L165 181 C185 153 180 122 158 105 C145 94 118 96 105 108Z" fill="url(#chest)" stroke="#17171f" stroke-width="1.5"/>
-          <path d="M105 119l-10 18 15-7 2 20 13-18 10 22 8-22 14 18 2-20 15 7-10-18" fill="#353540" opacity=".9"/>
+        <g id="tail">
+          <path d="M104 169 C79 190 43 192 24 170 C5 149 12 119 31 105 C47 92 69 99 73 116 C77 132 63 145 50 139 C39 134 43 120 51 119 C31 113 23 139 39 157 C54 174 78 168 96 150Z" fill="url(#coat)" stroke="#050507" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M20 137l-9-15 17 8m-8 30-7-14 17 8m24 32-17-2 13-9m25-70-12-13 18 7" fill="#111115" stroke="#050507" stroke-width="2"/>
         </g>
-        <g id="legs" fill="url(#coat)" stroke="#08080c" stroke-width="3.5" stroke-linejoin="round">
-          <path id="leg-back" d="M81 150 Q66 166 74 187 Q78 198 99 195 L112 188 L109 177Z"/>
-          <path id="leg-front" d="M155 151 Q147 173 153 191 Q158 202 179 196 L188 188 L181 177Z"/>
-          <path id="paw-back" d="M73 187q-7 11 7 13h25q11-3 4-13l-13-4Z"/>
-          <path id="paw-front" d="M151 187q-6 12 9 14h25q11-4 3-14l-13-4Z"/>
+        <g id="body">
+          <path d="M91 179 C79 157 87 126 105 112 C119 99 145 94 166 101 C193 110 207 137 207 169 L202 190 Q194 198 179 194 L107 194 Q91 192 91 179Z" fill="url(#coat)" stroke="#050507" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M102 145l-13 12 18-4-5 18 17-13 4 19 12-17 10 19 7-19 14 16 2-19 15 9-7-22" fill="url(#fur)" stroke="#08080a" stroke-width="2"/>
+          <path d="M113 181q-9 10-3 15m20-14q-7 9-3 14m39-15q7 8 4 14" fill="none" stroke="#333238" stroke-width="2" opacity=".55"/>
+        </g>
+        <g id="legs" fill="url(#coat)" stroke="#050507" stroke-width="3.5" stroke-linejoin="round">
+          <path id="leg-back" d="M111 153 Q95 166 99 188 Q103 200 127 197 L143 188 L139 168Z"/>
+          <path id="leg-front" d="M158 145 Q148 167 153 190 Q158 202 181 197 L191 187 L181 166Z"/>
+          <path id="paw-back" d="M98 186q-8 12 8 14h29q13-3 5-14l-17-5Z"/>
+          <path id="paw-front" d="M151 187q-7 13 10 15h29q13-4 4-15l-17-5Z"/>
         </g>
         <g id="head">
-          <path d="M83 78 L77 23 Q76 12 88 20 L124 52Z" fill="url(#coat)" stroke="#08080c" stroke-width="4" stroke-linejoin="round"/>
-          <path d="M157 51 L193 19 Q205 12 202 28 L195 82Z" fill="url(#coat)" stroke="#08080c" stroke-width="4" stroke-linejoin="round"/>
-          <path d="M87 37 L86 25 L114 54Z M168 49 L196 25 L188 67Z" fill="#a9788c"/>
-          <path d="M74 84 C74 48 102 35 141 37 C181 37 207 58 206 91 C205 128 177 146 140 145 C101 145 73 122 74 84Z" fill="url(#coat)" stroke="#08080c" stroke-width="4"/>
-          <path d="M82 111l-13 16 19-4 2 17 13-15 M195 110l13 16-19-4-2 17-13-15" fill="#25252f"/>
-          <path d="M89 57l-9-12m103 11 12-13" stroke="#555560" stroke-width="2" opacity=".6"/>
+          <path d="M78 76 L69 12 Q68 1 81 10 L126 48Z" fill="url(#coat)" stroke="#050507" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M157 49 L202 8 Q215 0 212 17 L205 83Z" fill="url(#coat)" stroke="#050507" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M82 25L79 14L113 50Z" fill="#bd8290"/><path d="M169 48L204 14L197 65Z" fill="#bd8290"/>
+          <path d="M69 84l-13 7 17 1-16 15 21-5-11 18 22-9-5 19 20-12 10 18 8-18 17 18 5-20 18 14 1-20 19 11-5-20 18 8-10-18 15 1-14-15 C211 52 182 33 141 34 C99 32 72 51 69 84Z" fill="url(#coat)" stroke="#050507" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M75 115l-18 18 22-6-8 20 22-14 5 18 14-18m89-18 17 18-21-6 8 20-22-14-5 18-14-18" fill="#111115" stroke="#050507" stroke-width="2"/>
+          <path d="M82 62l-10-12m112 10 13-13" stroke="#39383e" stroke-width="2" opacity=".55"/>
         </g>
         <g id="face">
-          <g id="eyes"><ellipse cx="116" cy="91" rx="11" ry="14" fill="url(#eye)"/><ellipse cx="163" cy="91" rx="11" ry="14" fill="url(#eye)"/><ellipse cx="119" cy="93" rx="3.6" ry="8" fill="#101018"/><ellipse cx="166" cy="93" rx="3.6" ry="8" fill="#101018"/><circle cx="121" cy="86" r="3" fill="#fff"/><circle cx="168" cy="86" r="3" fill="#fff"/></g>
-          <path id="nose" d="M136 108l9 0-4.5 6Z" fill="#d88d9f"/>
-          <path id="mouth" d="M140 114q-7 9-15 3m15-3q8 9 15 3" fill="none" stroke="#08080c" stroke-width="2.7" stroke-linecap="round"/>
-          <g id="whiskers" fill="none" stroke="#858590" stroke-width="1.8" stroke-linecap="round"><path d="M104 111L61 101M104 117L57 119M176 111L219 101M176 117L223 119"/></g>
+          <g id="eyes">
+            <ellipse cx="111" cy="86" rx="16" ry="19" fill="#fff"/><ellipse cx="170" cy="86" rx="16" ry="19" fill="#fff"/>
+            <ellipse cx="117" cy="89" rx="4.5" ry="6" fill="#08080a"/><ellipse cx="176" cy="89" rx="4.5" ry="6" fill="#08080a"/>
+            <circle cx="119" cy="84" r="2.5" fill="#fff"/><circle cx="178" cy="84" r="2.5" fill="#fff"/>
+          </g>
+          <path id="nose" d="M135 111q6-5 12 0l-6 7Z" fill="#171216" stroke="#050507" stroke-width="1.5"/>
+          <path id="mouth" d="M141 118q-7 8-14 3m14-3q8 8 15 3" fill="none" stroke="#050507" stroke-width="2.5" stroke-linecap="round"/>
+          <g id="whiskers" fill="none" stroke="#08080a" stroke-width="1.7" stroke-linecap="round"><path d="M101 112L53 105M102 119L48 122M181 112L228 104M180 119L234 122"/></g>
         </g>
-        <g id="fur-detail" fill="none" stroke="#50505b" stroke-width="2" stroke-linecap="round" opacity=".55"><path d="M92 145l-7 12m18-8-4 13m83-17 7 12m-18-8 4 13M117 165l-5 9m49-9 5 9"/></g>
+        <g id="fur-detail" fill="none" stroke="#39383e" stroke-width="1.8" stroke-linecap="round" opacity=".6"><path d="M88 135l-8 12m23-5-5 13m91-20 8 12m-23-5 5 13M121 162l-5 11m47-11 5 11"/></g>
       </svg>
     </div></div><div class="cat-shadow"></div>`;
     slot.appendChild(this.el);
