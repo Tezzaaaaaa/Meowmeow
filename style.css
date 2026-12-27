@@ -149,8 +149,36 @@ footer strong{color:var(--ink)}
 
 
 
-/* The character is animated frame-by-frame by the SVG pose renderer. */
-.cat-art{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 2px rgba(0,0,0,.2));}
-.cat-art #tail{transform-box:fill-box;transform-origin:80% 80%;}
-.cat-art #head,.cat-art #body,.cat-art #legs,.cat-art #eyes,.cat-art #mouth,.cat-art #whiskers{transform-box:view-box;}
-@media(prefers-reduced-motion:reduce){.cat-art{animation:none!important}}
+
+/* Original reference artwork: preserve the supplied animated ragdoll GIF. */
+.cat-art{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;overflow:visible;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 3px 2px rgba(0,0,0,.18))}
+.cat-flip{width:100%;height:100%;transform-origin:50% 70%;will-change:transform}
+.cat-spin{width:100%;height:100%;transform-origin:50% 70%;will-change:transform}
+.cat{height:170px}
+.cat.mini{height:132px}
+.cat.state-idle .cat-spin{animation:cat-idle 2.8s ease-in-out infinite}
+.cat.state-sit .cat-spin{animation:cat-idle 3.2s ease-in-out infinite}
+.cat.state-walk .cat-spin{animation:cat-walk .62s ease-in-out infinite}
+.cat.state-run .cat-spin{animation:cat-run .34s ease-in-out infinite}
+.cat.state-look .cat-spin{animation:cat-look 1.8s ease-in-out infinite}
+.cat.state-lie .cat-spin,.cat.state-sleep .cat-spin{animation:cat-breathe 2.4s ease-in-out infinite}
+.cat.state-stretch .cat-spin{animation:cat-stretch 1.8s ease-in-out}
+.cat.state-groom .cat-spin{animation:cat-groom .65s ease-in-out infinite}
+.cat.state-play .cat-spin,.cat.state-jump .cat-spin{animation:cat-pounce .72s ease-in-out}
+.cat.state-land .cat-spin{animation:cat-land .5s ease-out}
+.cat.state-roll .cat-spin{animation:cat-roll 1.5s ease-in-out}
+.cat.state-scratch .cat-spin{animation:cat-scratch .42s ease-in-out infinite}
+.cat.state-yawn .cat-spin,.cat.state-meow .cat-spin{animation:cat-talk .55s ease-in-out 2}
+@keyframes cat-idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes cat-walk{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
+@keyframes cat-run{0%,100%{transform:translateY(0) rotate(-3deg) scale(.98)}50%{transform:translateY(-10px) rotate(3deg) scale(1.02)}}
+@keyframes cat-look{0%,100%{transform:rotate(0)}35%{transform:rotate(-3deg)}70%{transform:rotate(3deg)}}
+@keyframes cat-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.018,.99)}}
+@keyframes cat-stretch{0%,100%{transform:scale(1)}45%{transform:scale(1.08,.92) translateY(5px)}}
+@keyframes cat-groom{0%,100%{transform:rotate(0)}50%{transform:rotate(-2deg) translateY(2px)}}
+@keyframes cat-pounce{0%,100%{transform:translateY(0) scale(1)}45%{transform:translateY(-24px) scale(1.04,.96)}}
+@keyframes cat-land{0%{transform:translateY(-18px) scale(1.02)}55%{transform:translateY(3px) scale(1.06,.92)}100%{transform:translateY(0) scale(1)}}
+@keyframes cat-roll{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+@keyframes cat-scratch{0%,100%{transform:rotate(0)}50%{transform:rotate(-2deg)}}
+@keyframes cat-talk{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px) scale(1.015)}}
+@media(prefers-reduced-motion:reduce){.cat-spin{animation:none!important}}
