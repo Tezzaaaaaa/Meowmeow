@@ -154,7 +154,11 @@ class Cat {
     set('leg-front',`rotate(${legB} 166 158)`);
     set('paw-front',`rotate(${pawB} 166 188)`);
     set('eyes',`translate(0 ${(1-eyeScale)*90}) scale(1 ${eyeScale})`);
-    set('mouth',mouthOpen>0.05?`M140 114q-7 ${9+mouthOpen*15} 0 ${mouthOpen*18}q8 ${-mouthOpen*18} 15 ${-mouthOpen*18}`:'M140 114q-7 9-15 3m15-3q8 9 15 3');
+    if(this.parts.mouth){
+      this.parts.mouth.setAttribute('d',mouthOpen>0.05
+        ? `M140 114q-7 ${9+mouthOpen*15} 0 ${mouthOpen*18}q8 ${-mouthOpen*18} 15 ${-mouthOpen*18}`
+        : 'M140 114q-7 9-15 3m15-3q8 9 15 3');
+    }
     set('whiskers',`rotate(${whiskerR} 140 110)`);
   }
 
