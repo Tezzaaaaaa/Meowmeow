@@ -35,29 +35,39 @@ class Cat {
     // One consistent, scalable cat illustration. The previous sprite extraction mixed
     // head-only crops, captions and unrelated poses, so animations changed the cat.
     this.el.innerHTML = `<div class="cat-bubble"></div><div class="cat-spin"><div class="cat-flip">
-      <svg class="cat-art" viewBox="0 0 260 190" role="img" aria-label="Fluffy black ragdoll cat">
+      <svg class="cat-art" viewBox="0 0 280 210" role="img" aria-label="Fluffy black ragdoll cat">
         <defs>
-          <linearGradient id="fur" x2="0" y2="1"><stop stop-color="#303039"/><stop offset=".55" stop-color="#17171e"/><stop offset="1" stop-color="#09090d"/></linearGradient>
-          <linearGradient id="ruff" x2="0" y2="1"><stop stop-color="#41414b"/><stop offset="1" stop-color="#17171e"/></linearGradient>
+          <linearGradient id="coat" x2=".2" y2="1"><stop stop-color="#41414b"/><stop offset=".42" stop-color="#24242d"/><stop offset="1" stop-color="#09090e"/></linearGradient>
+          <linearGradient id="chest" x2="0" y2="1"><stop stop-color="#565660"/><stop offset="1" stop-color="#17171f"/></linearGradient>
+          <radialGradient id="eye"><stop stop-color="#e9fbff"/><stop offset=".65" stop-color="#a9e2ff"/><stop offset="1" stop-color="#63a8d2"/></radialGradient>
         </defs>
-        <path class="cat-tail" d="M73 133 C34 147 18 126 25 98 C29 79 48 77 59 91 C69 104 53 113 45 105 C38 99 43 91 49 94 C35 71 12 82 10 105 C5 147 37 169 81 153Z" fill="url(#fur)" stroke="#08080b" stroke-width="3" stroke-linejoin="round"/>
-        <path d="M55 145 C53 112 75 91 119 89 C163 87 195 107 205 151 L199 165 L62 165Z" fill="url(#fur)" stroke="#08080b" stroke-width="3"/>
-        <path d="M105 99 C91 119 91 145 111 165 L147 165 C164 143 165 119 149 99 C140 87 117 87 105 99Z" fill="url(#ruff)" opacity=".95"/>
-        <path d="M81 75 L76 25 Q75 14 86 23 L116 50Z" fill="#17171e" stroke="#08080b" stroke-width="4" stroke-linejoin="round"/>
-        <path d="M151 49 L183 21 Q194 14 192 29 L185 78Z" fill="#17171e" stroke="#08080b" stroke-width="4" stroke-linejoin="round"/>
-        <path d="M84 36 L85 25 L106 49Z M166 47 L188 26 L181 61Z" fill="#a9788c"/>
-        <path d="M70 81 C71 48 97 36 132 37 C168 36 194 55 194 88 C194 121 168 137 132 137 C96 137 69 116 70 81Z" fill="url(#fur)" stroke="#08080b" stroke-width="3"/>
-        <path d="M78 98 Q64 119 78 124 L91 111 M184 99 Q199 119 185 125 L173 111" fill="none" stroke="#393943" stroke-width="7" stroke-linecap="round"/>
-        <path d="M99 83 Q111 72 123 84" fill="none" stroke="#07070a" stroke-width="4" stroke-linecap="round"/>
-        <path d="M143 84 Q155 72 168 83" fill="none" stroke="#07070a" stroke-width="4" stroke-linecap="round"/>
-        <ellipse cx="111" cy="91" rx="9" ry="12" fill="#9edcff"/><ellipse cx="156" cy="91" rx="9" ry="12" fill="#9edcff"/>
-        <ellipse cx="113" cy="92" rx="3" ry="7" fill="#101018"/><ellipse cx="158" cy="92" rx="3" ry="7" fill="#101018"/>
-        <circle cx="115" cy="87" r="2.5" fill="#fff"/><circle cx="160" cy="87" r="2.5" fill="#fff"/>
-        <path d="M130 105 L137 105 L133.5 110Z" fill="#d88d9f"/><path d="M133 110 Q127 117 120 113 M134 110 Q141 117 148 113" fill="none" stroke="#08080b" stroke-width="2.5" stroke-linecap="round"/>
-        <g fill="none" stroke="#777783" stroke-width="1.8" stroke-linecap="round"><path d="M91 108 L57 101 M91 114 L54 116 M174 108 L211 100 M174 114 L215 116"/></g>
-        <path d="M79 124 l-8 13 13-5 4 13 8-13 M177 124 l8 13-13-5-4 13-8-13" fill="#202029"/>
-        <path d="M90 151 Q104 162 115 151 M151 151 Q164 162 176 151" fill="none" stroke="#08080b" stroke-width="5" stroke-linecap="round"/>
-        <path d="M104 164 Q132 173 160 164" fill="none" stroke="#09090d" stroke-width="4" stroke-linecap="round"/>
+        <g id="tail"><path d="M87 153 C48 177 20 153 23 121 C25 94 51 83 69 102 C83 117 68 135 55 125 C46 118 52 107 59 111 C43 91 29 112 38 135 C48 159 73 153 98 137Z" fill="url(#coat)" stroke="#08080c" stroke-width="4" stroke-linejoin="round"/><path d="M36 116q-7-18 8-25m-4 47q14 10 28 1" fill="none" stroke="#555560" stroke-width="2" opacity=".45"/></g>
+        <g id="body">
+          <path d="M66 151 C61 119 84 94 124 91 C174 87 211 110 218 153 L214 179 Q207 188 192 183 L78 183 Q61 179 66 151Z" fill="url(#coat)" stroke="#08080c" stroke-width="4"/>
+          <path d="M105 108 C91 127 97 161 116 181 L165 181 C185 153 180 122 158 105 C145 94 118 96 105 108Z" fill="url(#chest)"/>
+          <path d="M105 119l-10 18 15-7 2 20 13-18 10 22 8-22 14 18 2-20 15 7-10-18" fill="#353540" opacity=".9"/>
+        </g>
+        <g id="legs" fill="url(#coat)" stroke="#08080c" stroke-width="3.5" stroke-linejoin="round">
+          <path id="leg-back" d="M81 150 Q66 166 74 187 Q78 198 99 195 L112 188 L109 177Z"/>
+          <path id="leg-front" d="M155 151 Q147 173 153 191 Q158 202 179 196 L188 188 L181 177Z"/>
+          <path id="paw-back" d="M73 187q-7 11 7 13h25q11-3 4-13l-13-4Z"/>
+          <path id="paw-front" d="M151 187q-6 12 9 14h25q11-4 3-14l-13-4Z"/>
+        </g>
+        <g id="head">
+          <path d="M83 78 L77 23 Q76 12 88 20 L124 52Z" fill="url(#coat)" stroke="#08080c" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M157 51 L193 19 Q205 12 202 28 L195 82Z" fill="url(#coat)" stroke="#08080c" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M87 37 L86 25 L114 54Z M168 49 L196 25 L188 67Z" fill="#a9788c"/>
+          <path d="M74 84 C74 48 102 35 141 37 C181 37 207 58 206 91 C205 128 177 146 140 145 C101 145 73 122 74 84Z" fill="url(#coat)" stroke="#08080c" stroke-width="4"/>
+          <path d="M82 111l-13 16 19-4 2 17 13-15 M195 110l13 16-19-4-2 17-13-15" fill="#25252f"/>
+          <path d="M89 57l-9-12m103 11 12-13" stroke="#555560" stroke-width="2" opacity=".6"/>
+        </g>
+        <g id="face">
+          <g id="eyes"><ellipse cx="116" cy="91" rx="11" ry="14" fill="url(#eye)"/><ellipse cx="163" cy="91" rx="11" ry="14" fill="url(#eye)"/><ellipse cx="119" cy="93" rx="3.6" ry="8" fill="#101018"/><ellipse cx="166" cy="93" rx="3.6" ry="8" fill="#101018"/><circle cx="121" cy="86" r="3" fill="#fff"/><circle cx="168" cy="86" r="3" fill="#fff"/></g>
+          <path id="nose" d="M136 108l9 0-4.5 6Z" fill="#d88d9f"/>
+          <path id="mouth" d="M140 114q-7 9-15 3m15-3q8 9 15 3" fill="none" stroke="#08080c" stroke-width="2.7" stroke-linecap="round"/>
+          <g id="whiskers" fill="none" stroke="#858590" stroke-width="1.8" stroke-linecap="round"><path d="M104 111L61 101M104 117L57 119M176 111L219 101M176 117L223 119"/></g>
+        </g>
+        <g id="fur-detail" fill="none" stroke="#50505b" stroke-width="2" stroke-linecap="round" opacity=".55"><path d="M92 145l-7 12m18-8-4 13m83-17 7 12m-18-8 4 13M117 165l-5 9m49-9 5 9"/></g>
       </svg>
     </div></div><div class="cat-shadow"></div>`;
     slot.appendChild(this.el);
@@ -65,6 +75,8 @@ class Cat {
     this.flipEl = this.el.querySelector('.cat-flip');
     this.bubbleEl = this.el.querySelector('.cat-bubble');
     this.artEl = this.el.querySelector('.cat-art');
+    this.parts = Object.fromEntries(['tail','body','head','legs','leg-back','leg-front','paw-back','paw-front','eyes','mouth','whiskers'].map(id => [id, this.el.querySelector('#'+id)]));
+    this.frameIndex = -1;
 
     this.state = loopId || 'idle';
     this.stateTime = 0;
@@ -106,6 +118,46 @@ class Cat {
     setTimeout(()=>s.remove(), 1700);
   }
 
+  renderPose(progress, anim){
+    const id=this.state, frameCount=anim.frames;
+    const frame=Math.min(frameCount-1,Math.floor(progress*frameCount));
+    if(frame===this.frameIndex && id!=='walk' && id!=='run') return;
+    this.frameIndex=frame;
+    const t=frame/frameCount, wave=Math.sin(t*Math.PI*2), half=Math.sin(t*Math.PI);
+    const set=(part,transform)=>{if(this.parts[part])this.parts[part].setAttribute('transform',transform);};
+    let bodyY=0, bodyX=0, bodyR=0, headY=0, headR=0, tailR=wave*10, tailY=0;
+    let legA=0,legB=0,pawA=0,pawB=0,eyeScale=1,mouthOpen=0,whiskerR=0;
+    switch(id){
+      case 'idle': bodyY=-1.5*wave; headY=-1.2*wave; tailR=wave*13; eyeScale=(frame%13===0?.12:1); break;
+      case 'walk': bodyY=-3*Math.abs(wave); bodyR=wave*1.4; legA=wave*18; legB=-wave*18; tailR=wave*17; break;
+      case 'run': bodyY=-6*Math.abs(wave); bodyR=wave*3; legA=wave*34; legB=-wave*34; pawA=-wave*18; pawB=wave*18; tailR=wave*24; break;
+      case 'sit': bodyY=3; bodyR=-2; headY=-2*wave; tailR=wave*8; legA=-10;legB=-10; break;
+      case 'look': headR=Math.sin(t*Math.PI*4)*12; headY=-2*Math.abs(wave); eyeScale=frame%12===0?.15:1; tailR=wave*9; break;
+      case 'lie': bodyY=12*half; bodyR=8*half; headY=6*half; legA=24*half;legB=22*half;tailR=-10+wave*7; break;
+      case 'sleep': bodyY=5+2*wave; headY=4+wave; headR=-5; eyeScale=.08; tailR=wave*5; break;
+      case 'stretch': bodyY=12*half; bodyX=10*half; bodyR=12*half; headY=8*half; headR=-14*half;legA=35*half;legB=30*half;tailR=30*half;break;
+      case 'groom': headR=10+Math.sin(t*Math.PI*6)*8; headY=4; pawA=-40+Math.sin(t*Math.PI*6)*8; eyeScale=.25;break;
+      case 'play': bodyY=-12*half; bodyR=-10*half; headR=12*wave; pawA=-48*half; pawB=20*half;tailR=wave*32;break;
+      case 'jump': bodyY=-28*half; bodyR=-5*half; headY=-4*half;legA=-25*half;legB=25*half;tailR=wave*25;break;
+      case 'land': bodyY=10*half; bodyR=8*half;legA=20*half;legB=20*half;tailR=-15*half;break;
+      case 'roll': bodyR=360*t; headR=wave*15; bodyY=-5*half;tailR=wave*25;break;
+      case 'scratch': headR=-4; legB=-55+Math.abs(wave)*15; pawB=-30+Math.abs(wave)*12;eyeScale=.5;break;
+      case 'yawn': headY=-4*half; mouthOpen=half;eyeScale=.4+half*.6;whiskerR=wave*3;break;
+      case 'meow': headY=-3*half; mouthOpen=half;headR=wave*3;whiskerR=wave*2;break;
+    }
+    set('body',`translate(${bodyX} ${bodyY}) rotate(${bodyR} 140 140)`);
+    set('head',`translate(0 ${headY}) rotate(${headR} 140 100)`);
+    set('tail',`rotate(${tailR} 86 145) translate(0 ${tailY})`);
+    set('legs',`translate(0 ${bodyY*.3})`);
+    set('leg-back',`rotate(${legA} 91 158)`);
+    set('paw-back',`rotate(${pawA} 91 188)`);
+    set('leg-front',`rotate(${legB} 166 158)`);
+    set('paw-front',`rotate(${pawB} 166 188)`);
+    set('eyes',`translate(0 ${(1-eyeScale)*90}) scale(1 ${eyeScale})`);
+    set('mouth',mouthOpen>0.05?`M140 114q-7 ${9+mouthOpen*15} 0 ${mouthOpen*18}q8 ${-mouthOpen*18} 15 ${-mouthOpen*18}`:'M140 114q-7 9-15 3m15-3q8 9 15 3');
+    set('whiskers',`rotate(${whiskerR} 140 110)`);
+  }
+
   update(dt){
     const anim = ANIM[this.state];
     this.stateTime += dt;
@@ -137,6 +189,7 @@ class Cat {
 
     this.spinEl.style.transform = `translateY(${bobY}px) rotate(${spin}deg)`;
     this.flipEl.style.transform = `scaleX(${this.facing})`;
+    this.renderPose(p, anim);
     
     if(this.progressEl) this.progressEl.style.width = (p*100) + '%';
     return p;
