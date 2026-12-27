@@ -6,7 +6,7 @@ A fluffy black ragdoll desktop companion and cursor-following cat playground.
 
 ## Character
 
-Meowmeow is a single consistent SVG character: fluffy charcoal-black coat, plume tail, pointed tufted ears, silver-white chest ruff, fine whiskers and icy-blue eyes. The character is built as a small articulated rig rather than switching between unrelated image crops.
+Meowmeow is a single consistent SVG character based on the supplied shaggy ragdoll reference: near-black shaggy coat, enormous plume tail, pointed ears with pink inner fur, large round white eyes with black pupils, tiny dark nose and long whiskers. The character is built as a small articulated rig rather than switching between unrelated image crops.
 
 ## Animation system
 
