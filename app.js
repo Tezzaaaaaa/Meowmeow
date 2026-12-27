@@ -32,56 +32,15 @@ class Cat {
     this.el = document.createElement('div');
     this.el.className = 'cat' + (mini ? ' mini' : '');
     
-    // One consistent, scalable cat illustration. The previous sprite extraction mixed
-    // head-only crops, captions and unrelated poses, so animations changed the cat.
+    // Use the supplied original animated ragdoll artwork so the character matches the reference exactly.
     this.el.innerHTML = `<div class="cat-bubble"></div><div class="cat-spin"><div class="cat-flip">
-      <svg class="cat-art" viewBox="0 0 280 210" role="img" aria-label="Fluffy shaggy black ragdoll cat">
-        <defs>
-          <linearGradient id="coat" x2=".2" y2="1"><stop stop-color="#242329"/><stop offset=".55" stop-color="#111115"/><stop offset="1" stop-color="#08080b"/></linearGradient>
-          <linearGradient id="fur" x2="0" y2="1"><stop stop-color="#29282e"/><stop offset="1" stop-color="#0b0b0e"/></linearGradient>
-        </defs>
-        <g id="tail">
-          <path d="M104 169 C79 190 43 192 24 170 C5 149 12 119 31 105 C47 92 69 99 73 116 C77 132 63 145 50 139 C39 134 43 120 51 119 C31 113 23 139 39 157 C54 174 78 168 96 150Z" fill="url(#coat)" stroke="#050507" stroke-width="4" stroke-linejoin="round"/>
-          <path d="M20 137l-9-15 17 8m-8 30-7-14 17 8m24 32-17-2 13-9m25-70-12-13 18 7" fill="#111115" stroke="#050507" stroke-width="2"/>
-        </g>
-        <g id="body">
-          <path d="M91 179 C79 157 87 126 105 112 C119 99 145 94 166 101 C193 110 207 137 207 169 L202 190 Q194 198 179 194 L107 194 Q91 192 91 179Z" fill="url(#coat)" stroke="#050507" stroke-width="4" stroke-linejoin="round"/>
-          <path d="M102 145l-13 12 18-4-5 18 17-13 4 19 12-17 10 19 7-19 14 16 2-19 15 9-7-22" fill="url(#fur)" stroke="#08080a" stroke-width="2"/>
-          <path d="M113 181q-9 10-3 15m20-14q-7 9-3 14m39-15q7 8 4 14" fill="none" stroke="#333238" stroke-width="2" opacity=".55"/>
-        </g>
-        <g id="legs" fill="url(#coat)" stroke="#050507" stroke-width="3.5" stroke-linejoin="round">
-          <path id="leg-back" d="M111 153 Q95 166 99 188 Q103 200 127 197 L143 188 L139 168Z"/>
-          <path id="leg-front" d="M158 145 Q148 167 153 190 Q158 202 181 197 L191 187 L181 166Z"/>
-          <path id="paw-back" d="M98 186q-8 12 8 14h29q13-3 5-14l-17-5Z"/>
-          <path id="paw-front" d="M151 187q-7 13 10 15h29q13-4 4-15l-17-5Z"/>
-        </g>
-        <g id="head">
-          <path d="M78 76 L69 12 Q68 1 81 10 L126 48Z" fill="url(#coat)" stroke="#050507" stroke-width="4" stroke-linejoin="round"/>
-          <path d="M157 49 L202 8 Q215 0 212 17 L205 83Z" fill="url(#coat)" stroke="#050507" stroke-width="4" stroke-linejoin="round"/>
-          <path d="M82 25L79 14L113 50Z" fill="#bd8290"/><path d="M169 48L204 14L197 65Z" fill="#bd8290"/>
-          <path d="M69 84l-13 7 17 1-16 15 21-5-11 18 22-9-5 19 20-12 10 18 8-18 17 18 5-20 18 14 1-20 19 11-5-20 18 8-10-18 15 1-14-15 C211 52 182 33 141 34 C99 32 72 51 69 84Z" fill="url(#coat)" stroke="#050507" stroke-width="4" stroke-linejoin="round"/>
-          <path d="M75 115l-18 18 22-6-8 20 22-14 5 18 14-18m89-18 17 18-21-6 8 20-22-14-5 18-14-18" fill="#111115" stroke="#050507" stroke-width="2"/>
-          <path d="M82 62l-10-12m112 10 13-13" stroke="#39383e" stroke-width="2" opacity=".55"/>
-        </g>
-        <g id="face">
-          <g id="eyes">
-            <ellipse cx="111" cy="86" rx="16" ry="19" fill="#fff"/><ellipse cx="170" cy="86" rx="16" ry="19" fill="#fff"/>
-            <ellipse cx="117" cy="89" rx="4.5" ry="6" fill="#08080a"/><ellipse cx="176" cy="89" rx="4.5" ry="6" fill="#08080a"/>
-            <circle cx="119" cy="84" r="2.5" fill="#fff"/><circle cx="178" cy="84" r="2.5" fill="#fff"/>
-          </g>
-          <path id="nose" d="M135 111q6-5 12 0l-6 7Z" fill="#171216" stroke="#050507" stroke-width="1.5"/>
-          <path id="mouth" d="M141 118q-7 8-14 3m14-3q8 8 15 3" fill="none" stroke="#050507" stroke-width="2.5" stroke-linecap="round"/>
-          <g id="whiskers" fill="none" stroke="#08080a" stroke-width="1.7" stroke-linecap="round"><path d="M101 112L53 105M102 119L48 122M181 112L228 104M180 119L234 122"/></g>
-        </g>
-        <g id="fur-detail" fill="none" stroke="#39383e" stroke-width="1.8" stroke-linecap="round" opacity=".6"><path d="M88 135l-8 12m23-5-5 13m91-20 8 12m-23-5 5 13M121 162l-5 11m47-11 5 11"/></g>
-      </svg>
+      <img class="cat-art" src="assets/C24951A4-A1D1-4315-AFEB-DAECCF366CFC.gif" alt="Meowmeow, the shaggy black ragdoll cat" draggable="false">
     </div></div><div class="cat-shadow"></div>`;
     slot.appendChild(this.el);
     this.spinEl = this.el.querySelector('.cat-spin');
     this.flipEl = this.el.querySelector('.cat-flip');
     this.bubbleEl = this.el.querySelector('.cat-bubble');
     this.artEl = this.el.querySelector('.cat-art');
-    this.parts = Object.fromEntries(['tail','body','head','legs','leg-back','leg-front','paw-back','paw-front','eyes','mouth','whiskers'].map(id => [id, this.el.querySelector('#'+id)]));
     this.frameIndex = -1;
 
     this.state = loopId || 'idle';
@@ -125,47 +84,8 @@ class Cat {
   }
 
   renderPose(progress, anim){
-    const id=this.state, frameCount=anim.frames;
-    const frame=Math.min(frameCount-1,Math.floor(progress*frameCount));
-    if(frame===this.frameIndex && id!=='walk' && id!=='run') return;
-    this.frameIndex=frame;
-    const t=frame/frameCount, wave=Math.sin(t*Math.PI*2), half=Math.sin(t*Math.PI);
-    const set=(part,transform)=>{if(this.parts[part])this.parts[part].setAttribute('transform',transform);};
-    let bodyY=0, bodyX=0, bodyR=0, headY=0, headR=0, tailR=wave*10, tailY=0;
-    let legA=0,legB=0,pawA=0,pawB=0,eyeScale=1,mouthOpen=0,whiskerR=0;
-    switch(id){
-      case 'idle': bodyY=-1.5*wave; headY=-1.2*wave; tailR=wave*13; eyeScale=(frame%13===0?.12:1); break;
-      case 'walk': bodyY=-3*Math.abs(wave); bodyR=wave*1.4; legA=wave*18; legB=-wave*18; tailR=wave*17; break;
-      case 'run': bodyY=-6*Math.abs(wave); bodyR=wave*3; legA=wave*34; legB=-wave*34; pawA=-wave*18; pawB=wave*18; tailR=wave*24; break;
-      case 'sit': bodyY=3; bodyR=-2; headY=-2*wave; tailR=wave*8; legA=-10;legB=-10; break;
-      case 'look': headR=Math.sin(t*Math.PI*4)*12; headY=-2*Math.abs(wave); eyeScale=frame%12===0?.15:1; tailR=wave*9; break;
-      case 'lie': bodyY=12*half; bodyR=8*half; headY=6*half; legA=24*half;legB=22*half;tailR=-10+wave*7; break;
-      case 'sleep': bodyY=5+2*wave; headY=4+wave; headR=-5; eyeScale=.08; tailR=wave*5; break;
-      case 'stretch': bodyY=12*half; bodyX=10*half; bodyR=12*half; headY=8*half; headR=-14*half;legA=35*half;legB=30*half;tailR=30*half;break;
-      case 'groom': headR=10+Math.sin(t*Math.PI*6)*8; headY=4; pawA=-40+Math.sin(t*Math.PI*6)*8; eyeScale=.25;break;
-      case 'play': bodyY=-12*half; bodyR=-10*half; headR=12*wave; pawA=-48*half; pawB=20*half;tailR=wave*32;break;
-      case 'jump': bodyY=-28*half; bodyR=-5*half; headY=-4*half;legA=-25*half;legB=25*half;tailR=wave*25;break;
-      case 'land': bodyY=10*half; bodyR=8*half;legA=20*half;legB=20*half;tailR=-15*half;break;
-      case 'roll': bodyR=360*t; headR=wave*15; bodyY=-5*half;tailR=wave*25;break;
-      case 'scratch': headR=-4; legB=-55+Math.abs(wave)*15; pawB=-30+Math.abs(wave)*12;eyeScale=.5;break;
-      case 'yawn': headY=-4*half; mouthOpen=half;eyeScale=.4+half*.6;whiskerR=wave*3;break;
-      case 'meow': headY=-3*half; mouthOpen=half;headR=wave*3;whiskerR=wave*2;break;
-    }
-    set('body',`translate(${bodyX} ${bodyY}) rotate(${bodyR} 140 140)`);
-    set('head',`translate(0 ${headY}) rotate(${headR} 140 100)`);
-    set('tail',`rotate(${tailR} 86 145) translate(0 ${tailY})`);
-    set('legs',`translate(0 ${bodyY*.3})`);
-    set('leg-back',`rotate(${legA} 91 158)`);
-    set('paw-back',`rotate(${pawA} 91 188)`);
-    set('leg-front',`rotate(${legB} 166 158)`);
-    set('paw-front',`rotate(${pawB} 166 188)`);
-    set('eyes',`translate(0 ${(1-eyeScale)*90}) scale(1 ${eyeScale})`);
-    if(this.parts.mouth){
-      this.parts.mouth.setAttribute('d',mouthOpen>0.05
-        ? `M140 114q-7 ${9+mouthOpen*15} 0 ${mouthOpen*18}q8 ${-mouthOpen*18} 15 ${-mouthOpen*18}`
-        : 'M140 114q-7 9-15 3m15-3q8 9 15 3');
-    }
-    set('whiskers',`rotate(${whiskerR} 140 110)`);
+    // The original animated GIF supplies the exact character artwork and its facial
+    // expressions. State-specific motion is applied to the image wrapper in CSS.
   }
 
   update(dt){
