@@ -1,12 +1,18 @@
 # Meowmeow
 
-A fluffy black ragdoll-inspired desktop companion with a plume tail, ear tufts, silver-white chest ruff and icy-blue eyes.
+A fluffy black ragdoll desktop companion and cursor-following cat playground.
+
+**[Open the live preview](https://raw.githack.com/Tezzaaaaaa/Meowmeow/arena/c2aae2f3-meowmeow/index.html)** · [View this branch on GitHub](https://github.com/Tezzaaaaaa/Meowmeow/tree/arena/c2aae2f3-meowmeow)
+
+## Character
+
+Meowmeow is a single consistent SVG character: fluffy charcoal-black coat, plume tail, pointed tufted ears, silver-white chest ruff, fine whiskers and icy-blue eyes. The character is built as a small articulated rig rather than switching between unrelated image crops.
 
 ## Animation system
 
-Meowmeow uses a single consistent SVG character rig with independently posed body, head, tail, legs, paws, eyes, whiskers and mouth. Each animation advances through discrete pose frames based on elapsed time; the character does not swap between unrelated generated images.
+The playground includes 16 behaviours: idle, walk, run, sit, look around, lie down, sleep, stretch, groom, play, jump, land, roll over, scratch ear, yawn and meow. Pose frames are generated from elapsed animation time, with independent transforms for the head, body, tail, legs, paws and eyes, plus animated mouth shapes for meow and yawn.
 
-The animation sheet includes 16 behaviours: idle, walk, run, sit, look around, lie down, sleep, stretch, groom, play, jump, land, roll over, scratch ear, yawn and meow. The pointer-following companion, speed response, paw-print trail, speech bubbles and optional WebAudio sounds remain part of the playground.
+Move the pointer around the room to make Meowmeow follow. Movement speed controls whether he walks or runs. Click him to meow, click elsewhere to play, and double-click to roll over. The playground also includes speech bubbles, paw prints, animation previews and optional WebAudio effects.
 
 ## Run locally
 
@@ -20,6 +26,6 @@ Open http://localhost:8000.
 
 ## Files
 
-- `index.html` — page structure and controls
-- `style.css` — layout and character presentation
+- `index.html` — landing page, playground and animation sheet
+- `style.css` — responsive layout and visual styling
 - `app.js` — SVG character rig, pose-frame renderer, movement state machine and optional sounds
