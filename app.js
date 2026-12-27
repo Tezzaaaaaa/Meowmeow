@@ -164,7 +164,7 @@ const hudPos = document.getElementById('hudPos');
 const roomHint = document.getElementById('roomHint');
 
 const mainCat = new Cat(mainSlot, { mini:false });
-const CAT_W = 190, CAT_H = 150;
+const CAT_W = 190, CAT_H = 170;
 let pos = { x: 120, y: 300 }, vel = { x:0, y:0 };
 let target = { x: pos.x, y: pos.y };
 let followOn = true, trailOn = true, speedFactor = 1;
