@@ -1,12 +1,12 @@
 # Meowmeow
 
-Meowmeow is a fluffy black ragdoll desktop companion and cursor-following cat.
+A fluffy black ragdoll-inspired desktop companion with a plume tail, ear tufts, silver-white chest ruff and icy-blue eyes.
 
-## Character and animation
+## Animation system
 
-The character is drawn as one inline SVG illustration, so the same black coat, fluffy tail, ear tufts, whiskers and icy-blue eyes remain consistent in every pose. CSS motion is driven by the animation state machine; there are no mismatched extracted sprite crops or image-loading dependencies.
+Meowmeow uses a single consistent SVG character rig with independently posed body, head, tail, legs, paws, eyes, whiskers and mouth. Each animation advances through discrete pose frames based on elapsed time; the character does not swap between unrelated generated images.
 
-The playground supports idle, walk, run, sit, look around, lie down, sleep, stretch, groom, play, jump, land, roll, scratch, yawn and meow states. The cat follows the pointer, changes speed based on pointer distance, leaves paw prints and reacts to clicks.
+The animation sheet includes 16 behaviours: idle, walk, run, sit, look around, lie down, sleep, stretch, groom, play, jump, land, roll over, scratch ear, yawn and meow. The pointer-following companion, speed response, paw-print trail, speech bubbles and optional WebAudio sounds remain part of the playground.
 
 ## Run locally
 
@@ -21,5 +21,5 @@ Open http://localhost:8000.
 ## Files
 
 - `index.html` — page structure and controls
-- `style.css` — layout, character artwork styling and animation keyframes
-- `app.js` — character SVG, state machine, cursor-following behaviour and optional WebAudio sounds
+- `style.css` — layout and character presentation
+- `app.js` — SVG character rig, pose-frame renderer, movement state machine and optional sounds
