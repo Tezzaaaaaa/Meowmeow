@@ -6,11 +6,11 @@ A fluffy black ragdoll desktop companion and cursor-following cat playground.
 
 ## Character
 
-Meowmeow is a single consistent SVG character based on the supplied shaggy ragdoll reference: near-black shaggy coat, enormous plume tail, pointed ears with pink inner fur, large round white eyes with black pupils, tiny dark nose and long whiskers. The character is built as a small articulated rig rather than switching between unrelated image crops.
+Meowmeow uses the original supplied nine-frame animated ragdoll GIF at `assets/C24951A4-5C27-4954-B76E-847FD8ECDD02.gif`? No—the canonical artwork file is `assets/C24951A4-A1D1-4315-AFEB-DAECCF366CFC.gif`. This preserves the exact shaggy silhouette, plume tail, pink inner ears, round white eyes, whiskers and facial expressions from the reference instead of approximating the cat with generated SVG shapes.
 
 ## Animation system
 
-The playground includes 16 behaviours: idle, walk, run, sit, look around, lie down, sleep, stretch, groom, play, jump, land, roll over, scratch ear, yawn and meow. Pose frames are generated from elapsed animation time, with independent transforms for the head, body, tail, legs, paws and eyes, plus animated mouth shapes for meow and yawn.
+The playground includes 16 behaviours: idle, walk, run, sit, look around, lie down, sleep, stretch, groom, play, jump, land, roll over, scratch ear, yawn and meow. The supplied GIF provides the character's original animated expressions; the companion adds state-specific movement, cursor-following, flipping, speech bubbles and optional sound effects around that artwork. The same exact character is used in the playground, hero previews and animation sheet.
 
 Move the pointer around the room to make Meowmeow follow. Movement speed controls whether he walks or runs. Click him to meow, click elsewhere to play, and double-click to roll over. The playground also includes speech bubbles, paw prints, animation previews and optional WebAudio effects.
 
@@ -28,4 +28,4 @@ Open http://localhost:8000.
 
 - `index.html` — landing page, playground and animation sheet
 - `style.css` — responsive layout and visual styling
-- `app.js` — SVG character rig, pose-frame renderer, movement state machine and optional sounds
+- `app.js` — original GIF character, movement state machine and optional sounds
