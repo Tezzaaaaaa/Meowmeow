@@ -90,7 +90,7 @@ class Cat {
 
   setState(id, silent=false){
     if(!ANIM[id]) return;
-    this.state = id; this.stateTime = 0; this.particleT = 0.4;
+    this.state = id; this.stateTime = 0; this.particleT = 0.4; this.frameIndex = -1;
     this.el.className = 'cat' + (this.mini ? ' mini' : '') + ' state-' + id;
     this.locked = !ANIM[id].loop;
     
